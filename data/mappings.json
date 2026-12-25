@@ -1,0 +1,1631 @@
+{
+ "version": 1,
+ "decided": "2026-12-26 本人決定6件（genre_bucket10分類/valence等導出/bpmはtempo_feel抽出/旧テイク別曲登録/データ分離/生成済み分から登録）",
+ "genre_buckets": [
+  "ジャズ",
+  "ロック",
+  "クラシック",
+  "電子系",
+  "ワールド",
+  "ポップス",
+  "アンビエント",
+  "フォーク",
+  "歌謡・演歌",
+  "劇伴・サントラ"
+ ],
+ "areas": [
+  "アジア",
+  "欧州",
+  "中東・北アフリカ",
+  "アフリカ・インド洋",
+  "北中米・カリブ",
+  "南米・大洋州"
+ ],
+ "instrument_families": {
+  "F1": "撥弦",
+  "F2": "擦弦",
+  "F3": "リード",
+  "F4": "金管",
+  "F5": "鍵盤",
+  "F6": "電子",
+  "F7": "打楽器",
+  "F8": "有音程打",
+  "F9": "歪みギター",
+  "F10": "持続体"
+ },
+ "genres": {
+  "AOR": {
+   "bucket": "ポップス",
+   "area": "北中米・カリブ",
+   "valence_base": 0.35,
+   "arousal_base": 0.1,
+   "mood_tags": [
+    "warm",
+    "smooth",
+    "nostalgic"
+   ]
+  },
+  "IDM": {
+   "bucket": "電子系",
+   "area": "欧州",
+   "valence_base": 0.0,
+   "arousal_base": 0.2,
+   "mood_tags": [
+    "minimal",
+    "atmospheric",
+    "glitchy"
+   ]
+  },
+  "K-POP": {
+   "bucket": "ポップス",
+   "area": "アジア",
+   "valence_base": 0.6,
+   "arousal_base": 0.6,
+   "mood_tags": [
+    "bright",
+    "energetic",
+    "festive"
+   ]
+  },
+  "R&B": {
+   "bucket": "ポップス",
+   "area": "北中米・カリブ",
+   "valence_base": 0.3,
+   "arousal_base": 0.1,
+   "mood_tags": [
+    "warm",
+    "smooth",
+    "romantic"
+   ]
+  },
+  "アニメ劇伴": {
+   "bucket": "劇伴・サントラ",
+   "area": "アジア",
+   "valence_base": 0.4,
+   "arousal_base": 0.4,
+   "mood_tags": [
+    "cinematic",
+    "bright",
+    "epic"
+   ]
+  },
+  "アフロビート": {
+   "bucket": "ワールド",
+   "area": "アフリカ・インド洋",
+   "valence_base": 0.5,
+   "arousal_base": 0.6,
+   "mood_tags": [
+    "groovy",
+    "festive",
+    "hypnotic"
+   ]
+  },
+  "アフロポップ": {
+   "bucket": "ワールド",
+   "area": "アフリカ・インド洋",
+   "valence_base": 0.6,
+   "arousal_base": 0.5,
+   "mood_tags": [
+    "bright",
+    "groovy",
+    "festive"
+   ]
+  },
+  "アンビエント": {
+   "bucket": "アンビエント",
+   "area": null,
+   "valence_base": 0.2,
+   "arousal_base": -0.7,
+   "mood_tags": [
+    "atmospheric",
+    "sparse",
+    "calm"
+   ]
+  },
+  "アンビエント・テクノ": {
+   "bucket": "アンビエント",
+   "area": "欧州",
+   "valence_base": 0.1,
+   "arousal_base": -0.4,
+   "mood_tags": [
+    "atmospheric",
+    "hypnotic",
+    "minimal"
+   ]
+  },
+  "インディーロック": {
+   "bucket": "ロック",
+   "area": "北中米・カリブ",
+   "valence_base": 0.2,
+   "arousal_base": 0.3,
+   "mood_tags": [
+    "raw",
+    "nostalgic",
+    "bright"
+   ]
+  },
+  "エモ": {
+   "bucket": "ロック",
+   "area": "北中米・カリブ",
+   "valence_base": -0.3,
+   "arousal_base": 0.5,
+   "mood_tags": [
+    "melancholic",
+    "raw",
+    "intimate"
+   ]
+  },
+  "エレクトロニカ": {
+   "bucket": "電子系",
+   "area": "欧州",
+   "valence_base": 0.2,
+   "arousal_base": 0.2,
+   "mood_tags": [
+    "atmospheric",
+    "minimal",
+    "dreamy"
+   ]
+  },
+  "オペラ・アリア風": {
+   "bucket": "クラシック",
+   "area": "欧州",
+   "valence_base": 0.1,
+   "arousal_base": 0.3,
+   "mood_tags": [
+    "dramatic",
+    "elegant",
+    "cinematic"
+   ]
+  },
+  "カリプソ": {
+   "bucket": "ワールド",
+   "area": "北中米・カリブ",
+   "valence_base": 0.7,
+   "arousal_base": 0.5,
+   "mood_tags": [
+    "tropical",
+    "festive",
+    "playful"
+   ]
+  },
+  "カントリー": {
+   "bucket": "フォーク",
+   "area": "北中米・カリブ",
+   "valence_base": 0.4,
+   "arousal_base": 0.2,
+   "mood_tags": [
+    "warm",
+    "pastoral",
+    "nostalgic"
+   ]
+  },
+  "ガムラン": {
+   "bucket": "ワールド",
+   "area": "アジア",
+   "valence_base": 0.2,
+   "arousal_base": -0.1,
+   "mood_tags": [
+    "hypnotic",
+    "atmospheric",
+    "mysterious"
+   ]
+  },
+  "ガレージ": {
+   "bucket": "ロック",
+   "area": "北中米・カリブ",
+   "valence_base": 0.3,
+   "arousal_base": 0.7,
+   "mood_tags": [
+    "raw",
+    "energetic",
+    "playful"
+   ]
+  },
+  "クラウトロック": {
+   "bucket": "ロック",
+   "area": "欧州",
+   "valence_base": 0.0,
+   "arousal_base": 0.3,
+   "mood_tags": [
+    "hypnotic",
+    "driving",
+    "minimal"
+   ]
+  },
+  "クラシック室内楽": {
+   "bucket": "クラシック",
+   "area": "欧州",
+   "valence_base": 0.2,
+   "arousal_base": -0.2,
+   "mood_tags": [
+    "elegant",
+    "intimate",
+    "calm"
+   ]
+  },
+  "クンビア": {
+   "bucket": "ワールド",
+   "area": "南米・大洋州",
+   "valence_base": 0.6,
+   "arousal_base": 0.5,
+   "mood_tags": [
+    "tropical",
+    "groovy",
+    "festive"
+   ]
+  },
+  "クールジャズ": {
+   "bucket": "ジャズ",
+   "area": "北中米・カリブ",
+   "valence_base": 0.2,
+   "arousal_base": -0.3,
+   "mood_tags": [
+    "smooth",
+    "nocturnal",
+    "elegant"
+   ]
+  },
+  "グラム": {
+   "bucket": "ロック",
+   "area": "欧州",
+   "valence_base": 0.5,
+   "arousal_base": 0.6,
+   "mood_tags": [
+    "festive",
+    "bright",
+    "playful"
+   ]
+  },
+  "グランジ": {
+   "bucket": "ロック",
+   "area": "北中米・カリブ",
+   "valence_base": -0.3,
+   "arousal_base": 0.5,
+   "mood_tags": [
+    "raw",
+    "dark",
+    "melancholic"
+   ]
+  },
+  "グループサウンズ": {
+   "bucket": "歌謡・演歌",
+   "area": "アジア",
+   "valence_base": 0.5,
+   "arousal_base": 0.4,
+   "mood_tags": [
+    "nostalgic",
+    "bright",
+    "playful"
+   ]
+  },
+  "ケルト": {
+   "bucket": "フォーク",
+   "area": "欧州",
+   "valence_base": 0.4,
+   "arousal_base": 0.3,
+   "mood_tags": [
+    "pastoral",
+    "festive",
+    "nostalgic"
+   ]
+  },
+  "ゲームBGM": {
+   "bucket": "劇伴・サントラ",
+   "area": "アジア",
+   "valence_base": 0.4,
+   "arousal_base": 0.3,
+   "mood_tags": [
+    "playful",
+    "bright",
+    "loopable"
+   ]
+  },
+  "ゴスペル": {
+   "bucket": "ポップス",
+   "area": "北中米・カリブ",
+   "valence_base": 0.7,
+   "arousal_base": 0.5,
+   "mood_tags": [
+    "warm",
+    "epic",
+    "festive"
+   ]
+  },
+  "サンバ": {
+   "bucket": "ワールド",
+   "area": "南米・大洋州",
+   "valence_base": 0.7,
+   "arousal_base": 0.7,
+   "mood_tags": [
+    "festive",
+    "groovy",
+    "tropical"
+   ]
+  },
+  "サーフ": {
+   "bucket": "ロック",
+   "area": "北中米・カリブ",
+   "valence_base": 0.6,
+   "arousal_base": 0.6,
+   "mood_tags": [
+    "bright",
+    "tropical",
+    "playful"
+   ]
+  },
+  "シティポップ": {
+   "bucket": "ポップス",
+   "area": "アジア",
+   "valence_base": 0.5,
+   "arousal_base": 0.3,
+   "mood_tags": [
+    "nostalgic",
+    "urban",
+    "smooth"
+   ]
+  },
+  "シャンソン": {
+   "bucket": "ポップス",
+   "area": "欧州",
+   "valence_base": 0.0,
+   "arousal_base": -0.1,
+   "mood_tags": [
+    "romantic",
+    "nostalgic",
+    "intimate"
+   ]
+  },
+  "シューゲイザー": {
+   "bucket": "ロック",
+   "area": "欧州",
+   "valence_base": 0.0,
+   "arousal_base": 0.2,
+   "mood_tags": [
+    "dreamy",
+    "atmospheric",
+    "melancholic"
+   ]
+  },
+  "シンセポップ": {
+   "bucket": "電子系",
+   "area": "欧州",
+   "valence_base": 0.4,
+   "arousal_base": 0.4,
+   "mood_tags": [
+    "bright",
+    "nostalgic",
+    "urban"
+   ]
+  },
+  "ジャズ・フュージョン": {
+   "bucket": "ジャズ",
+   "area": "北中米・カリブ",
+   "valence_base": 0.3,
+   "arousal_base": 0.4,
+   "mood_tags": [
+    "groovy",
+    "smooth",
+    "urban"
+   ]
+  },
+  "スウィング": {
+   "bucket": "ジャズ",
+   "area": "北中米・カリブ",
+   "valence_base": 0.6,
+   "arousal_base": 0.6,
+   "mood_tags": [
+    "festive",
+    "elegant",
+    "groovy"
+   ]
+  },
+  "ソウル": {
+   "bucket": "ポップス",
+   "area": "北中米・カリブ",
+   "valence_base": 0.4,
+   "arousal_base": 0.3,
+   "mood_tags": [
+    "warm",
+    "groovy",
+    "romantic"
+   ]
+  },
+  "タンゴ": {
+   "bucket": "ワールド",
+   "area": "南米・大洋州",
+   "valence_base": -0.1,
+   "arousal_base": 0.2,
+   "mood_tags": [
+    "dramatic",
+    "romantic",
+    "nocturnal"
+   ]
+  },
+  "ダブ": {
+   "bucket": "ワールド",
+   "area": "北中米・カリブ",
+   "valence_base": 0.2,
+   "arousal_base": -0.2,
+   "mood_tags": [
+    "hypnotic",
+    "atmospheric",
+    "sparse"
+   ]
+  },
+  "ダブステップ": {
+   "bucket": "電子系",
+   "area": "欧州",
+   "valence_base": -0.1,
+   "arousal_base": 0.7,
+   "mood_tags": [
+    "dark",
+    "driving",
+    "tense"
+   ]
+  },
+  "ダブテクノ": {
+   "bucket": "電子系",
+   "area": "欧州",
+   "valence_base": 0.0,
+   "arousal_base": 0.0,
+   "mood_tags": [
+    "hypnotic",
+    "minimal",
+    "atmospheric"
+   ]
+  },
+  "チルウェーブ": {
+   "bucket": "電子系",
+   "area": "北中米・カリブ",
+   "valence_base": 0.3,
+   "arousal_base": -0.3,
+   "mood_tags": [
+    "dreamy",
+    "nostalgic",
+    "atmospheric"
+   ]
+  },
+  "テクノ": {
+   "bucket": "電子系",
+   "area": "欧州",
+   "valence_base": 0.1,
+   "arousal_base": 0.6,
+   "mood_tags": [
+    "driving",
+    "hypnotic",
+    "urban"
+   ]
+  },
+  "ディスコ": {
+   "bucket": "ポップス",
+   "area": "北中米・カリブ",
+   "valence_base": 0.7,
+   "arousal_base": 0.7,
+   "mood_tags": [
+    "festive",
+    "groovy",
+    "bright"
+   ]
+  },
+  "デスメタル": {
+   "bucket": "ロック",
+   "area": "北中米・カリブ",
+   "valence_base": -0.5,
+   "arousal_base": 0.9,
+   "mood_tags": [
+    "dark",
+    "tense",
+    "raw"
+   ]
+  },
+  "トランス": {
+   "bucket": "電子系",
+   "area": "欧州",
+   "valence_base": 0.4,
+   "arousal_base": 0.7,
+   "mood_tags": [
+    "euphoric",
+    "driving",
+    "atmospheric"
+   ]
+  },
+  "トリップホップ": {
+   "bucket": "電子系",
+   "area": "欧州",
+   "valence_base": -0.1,
+   "arousal_base": -0.1,
+   "mood_tags": [
+    "nocturnal",
+    "atmospheric",
+    "melancholic"
+   ]
+  },
+  "ドゥーム": {
+   "bucket": "ロック",
+   "area": "欧州",
+   "valence_base": -0.5,
+   "arousal_base": 0.1,
+   "mood_tags": [
+    "dark",
+    "tense",
+    "epic"
+   ]
+  },
+  "ドゥーワップ": {
+   "bucket": "ポップス",
+   "area": "北中米・カリブ",
+   "valence_base": 0.5,
+   "arousal_base": 0.1,
+   "mood_tags": [
+    "nostalgic",
+    "romantic",
+    "warm"
+   ]
+  },
+  "ドラムンベース": {
+   "bucket": "電子系",
+   "area": "欧州",
+   "valence_base": 0.2,
+   "arousal_base": 0.8,
+   "mood_tags": [
+    "driving",
+    "urban",
+    "tense"
+   ]
+  },
+  "ドリームポップ": {
+   "bucket": "ロック",
+   "area": "欧州",
+   "valence_base": 0.3,
+   "arousal_base": -0.1,
+   "mood_tags": [
+    "dreamy",
+    "atmospheric",
+    "romantic"
+   ]
+  },
+  "ニューウェーブ": {
+   "bucket": "ロック",
+   "area": "欧州",
+   "valence_base": 0.3,
+   "arousal_base": 0.5,
+   "mood_tags": [
+    "urban",
+    "playful",
+    "bright"
+   ]
+  },
+  "ハイパーポップ": {
+   "bucket": "電子系",
+   "area": null,
+   "valence_base": 0.6,
+   "arousal_base": 0.8,
+   "mood_tags": [
+    "bright",
+    "playful",
+    "energetic"
+   ]
+  },
+  "ハイライフ": {
+   "bucket": "ワールド",
+   "area": "アフリカ・インド洋",
+   "valence_base": 0.6,
+   "arousal_base": 0.4,
+   "mood_tags": [
+    "groovy",
+    "bright",
+    "festive"
+   ]
+  },
+  "ハウス": {
+   "bucket": "電子系",
+   "area": "北中米・カリブ",
+   "valence_base": 0.5,
+   "arousal_base": 0.6,
+   "mood_tags": [
+    "groovy",
+    "hypnotic",
+    "festive"
+   ]
+  },
+  "ハワイアン": {
+   "bucket": "ワールド",
+   "area": "南米・大洋州",
+   "valence_base": 0.6,
+   "arousal_base": -0.1,
+   "mood_tags": [
+    "tropical",
+    "calm",
+    "romantic"
+   ]
+  },
+  "ハードコア": {
+   "bucket": "ロック",
+   "area": "北中米・カリブ",
+   "valence_base": -0.2,
+   "arousal_base": 0.9,
+   "mood_tags": [
+    "raw",
+    "tense",
+    "energetic"
+   ]
+  },
+  "パンク": {
+   "bucket": "ロック",
+   "area": "欧州",
+   "valence_base": 0.1,
+   "arousal_base": 0.8,
+   "mood_tags": [
+    "raw",
+    "energetic",
+    "urban"
+   ]
+  },
+  "ヒップホップ初期": {
+   "bucket": "ポップス",
+   "area": "北中米・カリブ",
+   "valence_base": 0.4,
+   "arousal_base": 0.5,
+   "mood_tags": [
+    "groovy",
+    "urban",
+    "playful"
+   ]
+  },
+  "ビバップ": {
+   "bucket": "ジャズ",
+   "area": "北中米・カリブ",
+   "valence_base": 0.3,
+   "arousal_base": 0.6,
+   "mood_tags": [
+    "energetic",
+    "urban",
+    "nocturnal"
+   ]
+  },
+  "ファド": {
+   "bucket": "ワールド",
+   "area": "欧州",
+   "valence_base": -0.4,
+   "arousal_base": -0.2,
+   "mood_tags": [
+    "melancholic",
+    "romantic",
+    "nocturnal"
+   ]
+  },
+  "ファンク": {
+   "bucket": "ポップス",
+   "area": "北中米・カリブ",
+   "valence_base": 0.5,
+   "arousal_base": 0.6,
+   "mood_tags": [
+    "groovy",
+    "festive",
+    "urban"
+   ]
+  },
+  "フラメンコ": {
+   "bucket": "ワールド",
+   "area": "欧州",
+   "valence_base": 0.0,
+   "arousal_base": 0.5,
+   "mood_tags": [
+    "dramatic",
+    "passionate",
+    "raw"
+   ]
+  },
+  "フリージャズ": {
+   "bucket": "ジャズ",
+   "area": "北中米・カリブ",
+   "valence_base": -0.1,
+   "arousal_base": 0.5,
+   "mood_tags": [
+    "tense",
+    "raw",
+    "mysterious"
+   ]
+  },
+  "フレンチポップ": {
+   "bucket": "ポップス",
+   "area": "欧州",
+   "valence_base": 0.5,
+   "arousal_base": 0.2,
+   "mood_tags": [
+    "romantic",
+    "playful",
+    "elegant"
+   ]
+  },
+  "ブラックメタル": {
+   "bucket": "ロック",
+   "area": "欧州",
+   "valence_base": -0.6,
+   "arousal_base": 0.8,
+   "mood_tags": [
+    "dark",
+    "tense",
+    "atmospheric"
+   ]
+  },
+  "ブリットポップ": {
+   "bucket": "ロック",
+   "area": "欧州",
+   "valence_base": 0.4,
+   "arousal_base": 0.5,
+   "mood_tags": [
+    "bright",
+    "urban",
+    "nostalgic"
+   ]
+  },
+  "ブルーグラス": {
+   "bucket": "フォーク",
+   "area": "北中米・カリブ",
+   "valence_base": 0.5,
+   "arousal_base": 0.6,
+   "mood_tags": [
+    "pastoral",
+    "energetic",
+    "festive"
+   ]
+  },
+  "ブルース": {
+   "bucket": "フォーク",
+   "area": "北中米・カリブ",
+   "valence_base": -0.1,
+   "arousal_base": 0.2,
+   "mood_tags": [
+    "raw",
+    "melancholic",
+    "warm"
+   ]
+  },
+  "ブレイクコア": {
+   "bucket": "電子系",
+   "area": "欧州",
+   "valence_base": 0.0,
+   "arousal_base": 0.9,
+   "mood_tags": [
+    "tense",
+    "glitchy",
+    "energetic"
+   ]
+  },
+  "プログレ": {
+   "bucket": "ロック",
+   "area": "欧州",
+   "valence_base": 0.1,
+   "arousal_base": 0.4,
+   "mood_tags": [
+    "epic",
+    "cinematic",
+    "mysterious"
+   ]
+  },
+  "ヘヴィメタル": {
+   "bucket": "ロック",
+   "area": "欧州",
+   "valence_base": 0.0,
+   "arousal_base": 0.8,
+   "mood_tags": [
+    "epic",
+    "dark",
+    "driving"
+   ]
+  },
+  "ボカロ": {
+   "bucket": "電子系",
+   "area": "アジア",
+   "valence_base": 0.4,
+   "arousal_base": 0.6,
+   "mood_tags": [
+    "bright",
+    "energetic",
+    "playful"
+   ]
+  },
+  "ボサノヴァ": {
+   "bucket": "ワールド",
+   "area": "南米・大洋州",
+   "valence_base": 0.5,
+   "arousal_base": -0.1,
+   "mood_tags": [
+    "smooth",
+    "tropical",
+    "romantic"
+   ]
+  },
+  "ポストロック": {
+   "bucket": "ロック",
+   "area": null,
+   "valence_base": 0.0,
+   "arousal_base": 0.2,
+   "mood_tags": [
+    "cinematic",
+    "atmospheric",
+    "epic"
+   ]
+  },
+  "マスロック": {
+   "bucket": "ロック",
+   "area": "北中米・カリブ",
+   "valence_base": 0.2,
+   "arousal_base": 0.5,
+   "mood_tags": [
+    "playful",
+    "tense",
+    "minimal"
+   ]
+  },
+  "マンボ": {
+   "bucket": "ワールド",
+   "area": "北中米・カリブ",
+   "valence_base": 0.7,
+   "arousal_base": 0.7,
+   "mood_tags": [
+    "festive",
+    "groovy",
+    "tropical"
+   ]
+  },
+  "ミニマル": {
+   "bucket": "クラシック",
+   "area": "北中米・カリブ",
+   "valence_base": 0.2,
+   "arousal_base": -0.1,
+   "mood_tags": [
+    "minimal",
+    "hypnotic",
+    "atmospheric"
+   ]
+  },
+  "ミュージカル": {
+   "bucket": "劇伴・サントラ",
+   "area": "北中米・カリブ",
+   "valence_base": 0.5,
+   "arousal_base": 0.4,
+   "mood_tags": [
+    "dramatic",
+    "bright",
+    "cinematic"
+   ]
+  },
+  "ムード歌謡": {
+   "bucket": "歌謡・演歌",
+   "area": "アジア",
+   "valence_base": 0.0,
+   "arousal_base": -0.1,
+   "mood_tags": [
+    "romantic",
+    "nocturnal",
+    "nostalgic"
+   ]
+  },
+  "モータウン": {
+   "bucket": "ポップス",
+   "area": "北中米・カリブ",
+   "valence_base": 0.6,
+   "arousal_base": 0.5,
+   "mood_tags": [
+    "warm",
+    "groovy",
+    "bright"
+   ]
+  },
+  "ユーロビート": {
+   "bucket": "電子系",
+   "area": "欧州",
+   "valence_base": 0.6,
+   "arousal_base": 0.8,
+   "mood_tags": [
+    "energetic",
+    "bright",
+    "driving"
+   ]
+  },
+  "ラグタイム": {
+   "bucket": "ジャズ",
+   "area": "北中米・カリブ",
+   "valence_base": 0.6,
+   "arousal_base": 0.5,
+   "mood_tags": [
+    "playful",
+    "nostalgic",
+    "festive"
+   ]
+  },
+  "リージョナル・メキシカン": {
+   "bucket": "ワールド",
+   "area": "北中米・カリブ",
+   "valence_base": 0.5,
+   "arousal_base": 0.4,
+   "mood_tags": [
+    "festive",
+    "warm",
+    "pastoral"
+   ]
+  },
+  "レゲエ": {
+   "bucket": "ワールド",
+   "area": "北中米・カリブ",
+   "valence_base": 0.5,
+   "arousal_base": 0.1,
+   "mood_tags": [
+    "warm",
+    "groovy",
+    "calm"
+   ]
+  },
+  "レンベティカ": {
+   "bucket": "ワールド",
+   "area": "欧州",
+   "valence_base": -0.3,
+   "arousal_base": 0.1,
+   "mood_tags": [
+    "melancholic",
+    "nocturnal",
+    "raw"
+   ]
+  },
+  "ロカビリー": {
+   "bucket": "ロック",
+   "area": "北中米・カリブ",
+   "valence_base": 0.6,
+   "arousal_base": 0.7,
+   "mood_tags": [
+    "energetic",
+    "playful",
+    "nostalgic"
+   ]
+  },
+  "ローファイ": {
+   "bucket": "電子系",
+   "area": null,
+   "valence_base": 0.3,
+   "arousal_base": -0.4,
+   "mood_tags": [
+    "warm",
+    "nostalgic",
+    "intimate"
+   ]
+  },
+  "ヴィジュアル系": {
+   "bucket": "ロック",
+   "area": "アジア",
+   "valence_base": 0.0,
+   "arousal_base": 0.6,
+   "mood_tags": [
+    "dramatic",
+    "dark",
+    "epic"
+   ]
+  },
+  "交響詩": {
+   "bucket": "クラシック",
+   "area": "欧州",
+   "valence_base": 0.1,
+   "arousal_base": 0.3,
+   "mood_tags": [
+    "cinematic",
+    "epic",
+    "dramatic"
+   ]
+  },
+  "初期ジャズ": {
+   "bucket": "ジャズ",
+   "area": "北中米・カリブ",
+   "valence_base": 0.6,
+   "arousal_base": 0.5,
+   "mood_tags": [
+    "festive",
+    "playful",
+    "nostalgic"
+   ]
+  },
+  "映画劇伴": {
+   "bucket": "劇伴・サントラ",
+   "area": null,
+   "valence_base": 0.1,
+   "arousal_base": 0.1,
+   "mood_tags": [
+    "cinematic",
+    "atmospheric",
+    "dramatic"
+   ]
+  },
+  "歌謡曲": {
+   "bucket": "歌謡・演歌",
+   "area": "アジア",
+   "valence_base": 0.3,
+   "arousal_base": 0.2,
+   "mood_tags": [
+    "nostalgic",
+    "romantic",
+    "warm"
+   ]
+  },
+  "民謡": {
+   "bucket": "フォーク",
+   "area": "アジア",
+   "valence_base": 0.2,
+   "arousal_base": 0.1,
+   "mood_tags": [
+    "pastoral",
+    "nostalgic",
+    "raw"
+   ]
+  },
+  "渋谷系": {
+   "bucket": "ポップス",
+   "area": "アジア",
+   "valence_base": 0.6,
+   "arousal_base": 0.3,
+   "mood_tags": [
+    "playful",
+    "bright",
+    "nostalgic"
+   ]
+  },
+  "演歌": {
+   "bucket": "歌謡・演歌",
+   "area": "アジア",
+   "valence_base": -0.3,
+   "arousal_base": 0.0,
+   "mood_tags": [
+    "melancholic",
+    "dramatic",
+    "nostalgic"
+   ]
+  },
+  "演歌・ムード歌謡以外": {
+   "bucket": "歌謡・演歌",
+   "area": "アジア",
+   "valence_base": 0.2,
+   "arousal_base": 0.2,
+   "mood_tags": [
+    "nostalgic",
+    "warm",
+    "romantic"
+   ]
+  },
+  "砂漠ブルース": {
+   "bucket": "ワールド",
+   "area": "アフリカ・インド洋",
+   "valence_base": 0.0,
+   "arousal_base": 0.2,
+   "mood_tags": [
+    "hypnotic",
+    "raw",
+    "atmospheric"
+   ]
+  },
+  "童謡": {
+   "bucket": "フォーク",
+   "area": "アジア",
+   "valence_base": 0.6,
+   "arousal_base": -0.1,
+   "mood_tags": [
+    "intimate",
+    "pastoral",
+    "nostalgic"
+   ]
+  },
+  "軍歌・行進曲": {
+   "bucket": "劇伴・サントラ",
+   "area": null,
+   "valence_base": 0.2,
+   "arousal_base": 0.5,
+   "mood_tags": [
+    "epic",
+    "driving",
+    "festive"
+   ]
+  },
+  "雅楽": {
+   "bucket": "ワールド",
+   "area": "アジア",
+   "valence_base": 0.1,
+   "arousal_base": -0.5,
+   "mood_tags": [
+    "atmospheric",
+    "sparse",
+    "mysterious"
+   ]
+  }
+ },
+ "instrument_family_rules": [
+  {
+   "family": "F2",
+   "keywords": [
+    "bowed",
+    "fiddle",
+    "violin",
+    "cello",
+    "viola da gamba",
+    "rebec",
+    "lyra",
+    "tagelharpa",
+    "jouhikko",
+    "kokyu",
+    "hurdy-gurdy",
+    "ebow"
+   ]
+  },
+  {
+   "family": "F9",
+   "keywords": [
+    "les paul",
+    "stratocaster",
+    "telecaster",
+    "hollow-body electric",
+    "7-string guitar",
+    "baritone guitar",
+    "touch guitar",
+    "electric guitar"
+   ]
+  },
+  {
+   "family": "F6",
+   "keywords": [
+    "synthesizer",
+    "synth",
+    "sampler",
+    "chiptune",
+    "kaossilator",
+    "eigenharp",
+    "continuum",
+    "seaboard",
+    "otamatone",
+    "stylophone",
+    "speak & spell",
+    "shortwave radio",
+    "talkbox",
+    "vocoder",
+    "theremin",
+    "ondes martenot",
+    "telharmonium",
+    "trautonium",
+    "aerophone",
+    "ewi",
+    "digital saxophone",
+    "keytar",
+    "circuit-bent",
+    "acid bass",
+    "drum machine",
+    "linndrum",
+    "mpc",
+    "game boy",
+    "sid chip",
+    "ym2612",
+    "fairlight",
+    "synclavier",
+    "mellotron",
+    "tape-loop",
+    "tape strings",
+    "sampled choir",
+    "telephone-filter"
+   ]
+  },
+  {
+   "family": "F10",
+   "keywords": [
+    "organ",
+    "harmonium",
+    "chant",
+    "choir",
+    "vocal",
+    "singing",
+    "yodeling",
+    "yoik",
+    "kulning",
+    "beatboxing",
+    "barbershop",
+    "throat",
+    "falsetto",
+    "megaphone",
+    "siren",
+    "didgeridoo",
+    "bullroarer",
+    "wine glass"
+   ]
+  },
+  {
+   "family": "F4",
+   "keywords": [
+    "trumpet",
+    "trombone",
+    "tuba",
+    "cornet",
+    "bugle",
+    "flugelhorn",
+    "euphonium",
+    "sousaphone",
+    "conch",
+    "horagai",
+    "shofar",
+    "lip trumpet"
+   ]
+  },
+  {
+   "family": "F3",
+   "keywords": [
+    "saxophone",
+    "clarinet",
+    "oboe",
+    "english horn",
+    "flute",
+    "shakuhachi",
+    "hichiriki",
+    "ryuteki",
+    "duduk",
+    "shehnai",
+    "suona",
+    "zournas",
+    "tarogato",
+    "zhaleika",
+    "ney",
+    "kaval",
+    "frula",
+    "sodina",
+    "sopilka",
+    "pinquillo",
+    "quena",
+    "tarka",
+    "moseño",
+    "suling",
+    "dizi",
+    "bansuri",
+    "sybyzgy",
+    "algoza",
+    "arghul",
+    "bagpipe",
+    "gaita",
+    "uilleann",
+    "musette de cour",
+    "khaen",
+    "khene",
+    "harmonica",
+    "accordion",
+    "bandoneon",
+    "concertina",
+    "melodica",
+    "kazoo",
+    "whistle",
+    "duck call",
+    "nose flute",
+    "tongali",
+    "xiao",
+    "ocarina",
+    "pipe"
+   ]
+  },
+  {
+   "family": "F8",
+   "keywords": [
+    "marimba",
+    "xylophone",
+    "balafon",
+    "glockenspiel",
+    "celesta",
+    "vibraphone",
+    "crotales",
+    "tubular bells",
+    "handbells",
+    "agogo",
+    "agogô",
+    "gankogui",
+    "kulintang",
+    "bonang",
+    "agung",
+    "gong",
+    "metallophone",
+    "steelpan",
+    "steel drum",
+    "handpan",
+    "rav drum",
+    "steel tongue",
+    "kalimba",
+    "music box",
+    "doorbell",
+    "church bell",
+    "school bell",
+    "telephone bell",
+    "fontomfrom",
+    "wind chimes",
+    "tuned kitchen",
+    "cimbalom",
+    "santur",
+    "santouri",
+    "khim",
+    "yangqin",
+    "dulcimer"
+   ]
+  },
+  {
+   "family": "F5",
+   "keywords": [
+    "piano",
+    "rhodes",
+    "wurlitzer",
+    "clavinet",
+    "clavichord",
+    "harpsichord",
+    "fortepiano",
+    "pianola",
+    "keyboard",
+    "dx7",
+    "korg m1"
+   ]
+  },
+  {
+   "family": "F7",
+   "keywords": [
+    "drum",
+    "percussion",
+    "cajon",
+    "cajón",
+    "bongo",
+    "conga",
+    "djembe",
+    "bata",
+    "timbales",
+    "tambora",
+    "tamborim",
+    "surdo",
+    "repique",
+    "caixa",
+    "cuica",
+    "cuíca",
+    "pandeiro",
+    "riq",
+    "tambourine",
+    "castanets",
+    "qraqeb",
+    "clappers",
+    "hyoshigi",
+    "naruko",
+    "bones",
+    "spoons",
+    "washboard",
+    "shaker",
+    "shekere",
+    "güira",
+    "guiro",
+    "guacharaca",
+    "guasa",
+    "axatse",
+    "gankogui",
+    "cowbell",
+    "anvil",
+    "thunder sheet",
+    "flexatone",
+    "vibraslap",
+    "triangle",
+    "temple blocks",
+    "octobans",
+    "rototoms",
+    "whip",
+    "quijada",
+    "zipper",
+    "basketball",
+    "ping pong",
+    "book thump",
+    "bumbong",
+    "tamboo",
+    "mridangam",
+    "pakhawaj",
+    "kanjira",
+    "darbuka",
+    "toubeleki",
+    "bendir",
+    "adufe",
+    "bodhrán",
+    "davul",
+    "dondo",
+    "sabar",
+    "timbau",
+    "cununo",
+    "bombo",
+    "caja",
+    "cajita",
+    "kultrun",
+    "pat waing",
+    "odaiko",
+    "shime-daiko",
+    "otsuzumi",
+    "gran cassa",
+    "atumpan",
+    "fontomfrom",
+    "berimbau",
+    "maracas",
+    "reco-reco",
+    "scraper",
+    "jaw harp",
+    "morchang",
+    "mukkuri",
+    "jew's harp"
+   ]
+  },
+  {
+   "family": "F1",
+   "keywords": [
+    "guitar",
+    "banjo",
+    "mandolin",
+    "mandocello",
+    "ukulele",
+    "lute",
+    "zither",
+    "harp",
+    "koto",
+    "shamisen",
+    "sanshin",
+    "biwa",
+    "sitar",
+    "sarod",
+    "oud",
+    "bouzouki",
+    "balalaika",
+    "domra",
+    "cittern",
+    "cavaquinho",
+    "cuatro",
+    "tiple",
+    "jarana",
+    "requinto",
+    "ronroco",
+    "charango",
+    "bajo sexto",
+    "guitarrón",
+    "tololoche",
+    "upright bass",
+    "double bass",
+    "slap bass",
+    "fretless bass",
+    "bass guitar",
+    "12-string bass",
+    "bass vi",
+    "acoustic bass",
+    "gayageum",
+    "guzheng",
+    "guqin",
+    "dan tranh",
+    "chatkhan",
+    "qanun",
+    "valiha",
+    "marovany",
+    "autoharp",
+    "kora",
+    "ngoni",
+    "akonting",
+    "xalam",
+    "guembri",
+    "sape",
+    "kudyapi",
+    "komuz",
+    "doshpuluur",
+    "tovshuur",
+    "dutar",
+    "dotara",
+    "ektara",
+    "pin pia",
+    "tar",
+    "setar",
+    "saz",
+    "buzuq",
+    "rabab",
+    "theorbo",
+    "laouto",
+    "bandolim",
+    "guitalele",
+    "dobro",
+    "lap steel",
+    "pedal steel",
+    "slide guitar",
+    "cigar box",
+    "sanxian",
+    "mvet",
+    "mouth bow",
+    "viola braguesa",
+    "viola caipira",
+    "adungu",
+    "saung",
+    "arpa",
+    "cuíca bass",
+    "moseño"
+   ]
+  }
+ ],
+ "instrument_overrides": {},
+ "tension_formula": "clamp((bpm-124)/88, -1, 1)  ※既存907曲のbpm→tension対応481件と完全一致（2026-12-26確認）",
+ "mood_derivation": "valence=genre.valence_base + 調性補正(major/lydian/mixolydian:+0.1, minor/phrygian/hijaz:-0.15, dorian:-0.05) を[-1,1]にクランプ。arousal=genre.arousal_base + (bpm-110)/200 を[-1,1]にクランプ。mood_tags=genre.mood_tags + 情景キーワード由来タグ（最大4個）",
+ "scene_tag_keywords": {
+  "night": [
+   "nocturnal"
+  ],
+  "midnight": [
+   "nocturnal"
+  ],
+  "dawn": [
+   "pastoral"
+  ],
+  "morning": [
+   "bright"
+  ],
+  "rain": [
+   "melancholic"
+  ],
+  "sea": [
+   "atmospheric"
+  ],
+  "ocean": [
+   "atmospheric"
+  ],
+  "harbor": [
+   "nostalgic"
+  ],
+  "port": [
+   "nostalgic"
+  ],
+  "festival": [
+   "festive"
+  ],
+  "dance": [
+   "groovy"
+  ],
+  "street": [
+   "urban"
+  ],
+  "city": [
+   "urban"
+  ],
+  "village": [
+   "pastoral"
+  ],
+  "forest": [
+   "atmospheric"
+  ],
+  "mountain": [
+   "epic"
+  ],
+  "river": [
+   "calm"
+  ],
+  "snow": [
+   "sparse"
+  ],
+  "winter": [
+   "melancholic"
+  ],
+  "summer": [
+   "tropical"
+  ],
+  "love": [
+   "romantic"
+  ],
+  "farewell": [
+   "melancholic"
+  ],
+  "journey": [
+   "cinematic"
+  ],
+  "battle": [
+   "tense"
+  ],
+  "dream": [
+   "dreamy"
+  ],
+  "star": [
+   "dreamy"
+  ],
+  "moon": [
+   "nocturnal"
+  ],
+  "sun": [
+   "bright"
+  ]
+ },
+ "bpm_fallback": 100
+}
