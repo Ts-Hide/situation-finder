@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Situation Finder v2 — 場面から曲を探す</title>
+<style>
+:root{
+  --color-primary:#0a64d8;
+  --color-primary-pressed:#084ea8;
+  --color-on-primary:#ffffff;
+  --color-background:#f2f2f7;
+  --color-surface:#ffffff;
+  --color-surface-pressed:#e8e8ee;
+  --color-text:#1c1c1e;
+  --color-text-secondary:#5a5a5e;
+  --color-separator:#d8d8de;
+  --color-chip:#e9eef7;
+  --color-chip-selected:#0a64d8;
+  --space-1:8px; --space-2:16px; --space-3:24px; --space-4:32px;
+  --radius-card:16px; --radius-chip:24px;
+  --font-body:17px; --font-small:14px; --font-title:24px;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+body{
+  font-family:-apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif;
+  font-size:var(--font-body); color:var(--color-text);
+  background:var(--color-background);
+  padding-bottom:calc(208px + env(safe-area-inset-bottom));
+}
+header{padding:var(--space-3) var(--space-2) var(--space-1);}
+h1{font-size:var(--font-title); font-weight:700; letter-spacing:-0.01em;}
+.lead{color:var(--color-text-secondary); font-size:var(--font-small); margin-top:var(--space-1);}
+section{padding:var(--space-2);}
+.chips{display:flex; flex-wrap:wrap; gap:var(--space-1);}
+.chip{
+  min-height:44px; padding:0 var(--space-2); border:0; border-radius:var(--radius-chip);
+  background:var(--color-chip); color:var(--color-text); font-size:var(--font-body);
+  cursor:pointer; -webkit-tap-highlight-color:transparent;
+}
+.chip:active{background:var(--color-surface-pressed);}
+.chip[aria-pressed="true"]{background:var(--color-chip-selected); color:var(--color-on-primary);}
+.search-row{display:flex; gap:var(--space-1); margin-top:var(--space-2);}
+.search-row input{
+  flex:1; min-height:44px; padding:0 var(--space-2); font-size:var(--font-body);
+  border:1px solid var(--color-separator); border-radius:12px; background:var(--color-surface);
+  color:var(--color-text); min-width:0;
+}
+.btn{
+  min-height:44px; padding:0 var(--space-2); border:0; border-radius:12px;
+  background:var(--color-surface); color:var(--color-primary);
+  font-size:var(--font-body); cursor:pointer; -webkit-tap-highlight-color:transparent;
+}
+.btn:active{background:var(--color-surface-pressed);}
+.btn.primary{background:var(--color-primary); color:var(--color-on-primary);}
+.btn.primary:active{background:var(--color-primary-pressed);}
+.btn[aria-pressed="true"]{background:var(--color-primary); color:var(--color-on-primary);}
+.adjust{display:flex; flex-wrap:wrap; gap:var(--space-1);}
+.status{color:var(--color-text-secondary); font-size:var(--font-small); padding:0 var(--space-2);}
+.cards{display:flex; flex-direction:column; gap:var(--space-1); padding:var(--space-2);}
+.card{
+  background:var(--color-surface); border-radius:var(--radius-card);
+  padding:var(--space-2); min-height:44px; cursor:pointer;
+  -webkit-tap-highlight-color:transparent; text-align:left; border:0; width:100%;
+  font:inherit; color:inherit;
+}
+.card:active{background:var(--color-surface-pressed);}
+.card.playing{outline:2px solid var(--color-primary);}
+.card .title{font-weight:600; overflow-wrap:anywhere;}
+.card .meta{color:var(--color-text-secondary); font-size:var(--font-small); margin-top:4px;}
+details{margin:0 var(--space-2); background:var(--color-surface); border-radius:var(--radius-card); padding:var(--space-2);}
+details summary{min-height:44px; display:flex; align-items:center; cursor:pointer; color:var(--color-primary);}
+.slider-row{margin-top:var(--space-2);}
+.slider-row label{display:flex; justify-content:space-between; font-size:var(--font-small); color:var(--color-text-secondary);}
+.slider-row input{width:100%; min-height:44px;}
+.player{
+  position:fixed; left:0; right:0; bottom:0;
+  background:var(--color-surface); border-top:1px solid var(--color-separator);
+  padding:var(--space-1) var(--space-2) calc(var(--space-1) + env(safe-area-inset-bottom));
+}
+.player .now{font-size:var(--font-small); color:var(--color-text-secondary);
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-bottom:var(--space-1);}
+.player iframe{width:100%; height:140px; border:0; border-radius:12px; display:block; background:var(--color-background);}
+.player .empty{height:140px; display:flex; align-items:center; justify-content:center;
+  color:var(--color-text-secondary); font-size:var(--font-small); background:var(--color-background); border-radius:12px;}
+</style>
+</head>
+<body>
+<header>
+  <h1>場面から曲を探す</h1>
+  <p class="lead">今の場面に近い言葉を選んでください。候補が出たら、タップで聴けます。</p>
+</header>
+
+<section aria-label="場面">
+  <div class="chips" id="scene-chips"></div>
+  <div class="search-row">
+    <input id="free-input" type="text" placeholder="一言で言うと？（例：静かな夜）" autocomplete="off">
+    <button class="btn primary" id="free-go" type="button">探す</button>
+  </div>
+</section>
+
+<section aria-label="微調整">
+  <div class="adjust">
+    <button class="btn" data-adjust="quieter" type="button">もっと静かに</button>
+    <button class="btn" data-adjust="brighter" type="button">もっと明るく</button>
+    <button class="btn" data-adjust="faster" type="button">もっと速く</button>
+    <button class="btn" data-adjust="slower" type="button">もっとゆっくり</button>
+    <button class="btn" id="btn-lock" type="button" aria-pressed="false">この条件は固定</button>
+    <button class="btn" id="btn-dice" type="button">おまかせ</button>
+  </div>
+</section>
+
+<p class="status" id="status">読み込み中…</p>
+<div class="cards" id="cards"></div>
+
+<details>
+  <summary>条件をくわしく</summary>
+  <div class="slider-row">
+    <label><span>ゆっくり</span><span>テンポ</span><span>速い</span></label>
+    <input type="range" id="s-bpm" min="40" max="180" step="1">
+  </div>
+  <div class="slider-row">
+    <label><span>暗い</span><span>明るさ</span><span>明るい</span></label>
+    <input type="range" id="s-valence" min="-100" max="100" step="1">
+  </div>
+  <div class="slider-row">
+    <label><span>静か</span><span>勢い</span><span>高揚</span></label>
+    <input type="range" id="s-arousal" min="-100" max="100" step="1">
+  </div>
+</details>
+
+<div class="player" id="player">
+  <div class="now" id="now">まだ再生していません</div>
+  <div class="empty" id="player-empty">候補をタップすると、ここで再生します</div>
+</div>
+
+<script>
+(async function(){
+"use strict";
+const SUNO_EMBED = "https://suno.com/embed/";
+const [baseTracks, sweepTracks] = await Promise.all([
+  fetch("data/tracks.json").then(r=>{ if(!r.ok) throw new Error("data/tracks.json: HTTP "+r.status); return r.json(); }),
+  fetch("data/sweep.json").then(r=>{ if(!r.ok) throw new Error("data/sweep.json: HTTP "+r.status); return r.json(); }),
+]);
+const TRACKS = baseTracks.concat(sweepTracks).filter(t=>t.tracks && t.tracks.length);
+
+/* 場面 → 条件（bpm / valence / arousal / ジャンル優先）への翻訳。仕組みは画面に出さない */
+const SCENES = [
+  {label:"朝の通勤",        bpm:112, valence:0.5,  arousal:0.4,  genres:["ポップス","ジャズ"]},
+  {label:"雨の夜に一人で",  bpm:68,  valence:-0.2, arousal:-0.6, genres:["アンビエント","ジャズ"]},
+  {label:"作業が捗る",      bpm:104, valence:0.3,  arousal:0.2,  genres:["電子系","ジャズ"]},
+  {label:"夕方の散歩",      bpm:88,  valence:0.4,  arousal:-0.1, genres:["フォーク","ポップス"]},
+  {label:"集中したい",      bpm:76,  valence:0.1,  arousal:-0.4, genres:["アンビエント","クラシック"]},
+  {label:"眠る前",          bpm:56,  valence:0.2,  arousal:-0.9, genres:["アンビエント","クラシック"]},
+  {label:"気分を上げたい",  bpm:128, valence:0.8,  arousal:0.8,  genres:["ポップス","ロック"]},
+  {label:"懐かしい気持ち",  bpm:84,  valence:0.2,  arousal:-0.2, genres:["歌謡・演歌","フォーク"]},
+  {label:"異国の市場",      bpm:116, valence:0.6,  arousal:0.5,  genres:["ワールド"]},
+  {label:"映画のクライマックス", bpm:120, valence:0.1, arousal:0.9, genres:["劇伴・サントラ","クラシック"]},
+];
+const KEYWORDS = [
+  {words:["静か","落ち着","夜","眠","ゆったり"], d:{bpm:-16, valence:0, arousal:-0.4}},
+  {words:["明る","元気","楽しい","晴れ","朝"],   d:{bpm:12, valence:0.4, arousal:0.3}},
+  {words:["速","勢い","走","運動","踊"],         d:{bpm:24, valence:0.1, arousal:0.4}},
+  {words:["暗","悲し","雨","一人","寂し"],       d:{bpm:-10, valence:-0.4, arousal:-0.2}},
+  {words:["集中","作業","勉強","読書"],           d:{bpm:-6, valence:0.1, arousal:-0.3}},
+];
+
+const state = {
+  bpm:92, valence:0.2, arousal:0, genres:new Set(),
+  locked:false, sceneLabel:null,
+};
+const clamp=(v,lo,hi)=>Math.min(hi,Math.max(lo,v));
+
+function distance(t){
+  // 現行ロジック踏襲：欠損次元は除外して平均。bpmは対数比で正規化
+  const dims=[];
+  if(t.bpm!=null) dims.push(Math.log2(t.bpm/state.bpm));
+  if(t.valence!=null) dims.push((t.valence-state.valence)/1.4);
+  if(t.arousal!=null) dims.push((t.arousal-state.arousal)/1.4);
+  if(!dims.length) return Infinity;
+  let d=dims.reduce((s,x)=>s+x*x,0)/dims.length;
+  if(state.genres.size && t.genre_bucket && state.genres.has(t.genre_bucket)) d*=0.55;
+  return d;
+}
+
+const cardsEl=document.getElementById("cards");
+const statusEl=document.getElementById("status");
+let candidates=[];
+
+function render(){
+  candidates=TRACKS.map(t=>({t,d:distance(t)})).sort((a,b)=>a.d-b.d).slice(0,30).map(x=>x.t);
+  statusEl.textContent=(state.sceneLabel?`「${state.sceneLabel}」の候補`:"候補")+` ${candidates.length}曲（全${TRACKS.length}曲から）`;
+  cardsEl.innerHTML="";
+  candidates.forEach(t=>{
+    const b=document.createElement("button");
+    b.type="button"; b.className="card"; b.dataset.id=t.id;
+    const meta=[t.genre_bucket, t.bpm!=null?`テンポ ${Math.round(t.bpm)}`:null,
+      t.tracks[0]&&t.tracks[0].dur?`${Math.round(t.tracks[0].dur)}秒`:null].filter(Boolean).join(" ・ ");
+    b.innerHTML=`<div class="title"></div><div class="meta"></div>`;
+    b.querySelector(".title").textContent=t.genre_label||t.title;
+    b.querySelector(".meta").textContent=meta;
+    b.addEventListener("click",()=>play(t,b));
+    cardsEl.appendChild(b);
+  });
+  syncSliders();
+}
+
+function play(t,cardEl){
+  document.querySelectorAll(".card.playing").forEach(c=>c.classList.remove("playing"));
+  if(cardEl) cardEl.classList.add("playing");
+  document.getElementById("now").textContent="再生中："+(t.genre_label||t.title);
+  const empty=document.getElementById("player-empty");
+  if(empty) empty.remove();
+  let frame=document.getElementById("player-frame");
+  if(!frame){
+    frame=document.createElement("iframe");
+    frame.id="player-frame";
+    frame.setAttribute("allow","autoplay; encrypted-media; fullscreen");
+    document.getElementById("player").appendChild(frame);
+  }
+  frame.src=SUNO_EMBED+t.tracks[0].id;
+}
+
+/* 場面チップ */
+const chipsEl=document.getElementById("scene-chips");
+SCENES.forEach(s=>{
+  const b=document.createElement("button");
+  b.type="button"; b.className="chip"; b.textContent=s.label; b.setAttribute("aria-pressed","false");
+  b.addEventListener("click",()=>{
+    if(state.locked){ statusEl.textContent="条件が固定されています。固定を外すと場面を選べます。"; return; }
+    chipsEl.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed","false"));
+    b.setAttribute("aria-pressed","true");
+    state.bpm=s.bpm; state.valence=s.valence; state.arousal=s.arousal;
+    state.genres=new Set(s.genres); state.sceneLabel=s.label;
+    render();
+  });
+  chipsEl.appendChild(b);
+});
+
+/* 一言入力：キーワード一致で条件へ寄せる */
+function applyFreeText(){
+  const q=document.getElementById("free-input").value.trim();
+  if(!q) return;
+  if(state.locked){ statusEl.textContent="条件が固定されています。固定を外すと探せます。"; return; }
+  let hit=false;
+  KEYWORDS.forEach(k=>{
+    if(k.words.some(w=>q.includes(w))){
+      hit=true;
+      state.bpm=clamp(state.bpm+k.d.bpm,40,180);
+      state.valence=clamp(state.valence+k.d.valence,-1,1);
+      state.arousal=clamp(state.arousal+k.d.arousal,-1,1);
+    }
+  });
+  state.sceneLabel=q;
+  if(!hit) statusEl.textContent=`「${q}」に近い言葉が見つからないため、今の条件のまま候補を出します。`;
+  render();
+}
+document.getElementById("free-go").addEventListener("click",applyFreeText);
+document.getElementById("free-input").addEventListener("keydown",e=>{ if(e.key==="Enter") applyFreeText(); });
+
+/* 相対調整 */
+const ADJUST={
+  quieter:()=>{ state.arousal=clamp(state.arousal-0.25,-1,1); state.bpm=clamp(state.bpm-6,40,180); },
+  brighter:()=>{ state.valence=clamp(state.valence+0.25,-1,1); },
+  faster:()=>{ state.bpm=clamp(state.bpm+10,40,180); state.arousal=clamp(state.arousal+0.1,-1,1); },
+  slower:()=>{ state.bpm=clamp(state.bpm-10,40,180); state.arousal=clamp(state.arousal-0.1,-1,1); },
+};
+document.querySelectorAll("[data-adjust]").forEach(b=>{
+  b.addEventListener("click",()=>{
+    if(state.locked){ statusEl.textContent="条件が固定されています。固定を外すと調整できます。"; return; }
+    ADJUST[b.dataset.adjust](); render();
+  });
+});
+
+/* 固定とおまかせ */
+const lockBtn=document.getElementById("btn-lock");
+lockBtn.addEventListener("click",()=>{
+  state.locked=!state.locked;
+  lockBtn.setAttribute("aria-pressed",String(state.locked));
+  lockBtn.textContent=state.locked?"固定中（タップで解除）":"この条件は固定";
+});
+document.getElementById("btn-dice").addEventListener("click",()=>{
+  if(state.locked){ statusEl.textContent="条件が固定されています。固定を外すとおまかせできます。"; return; }
+  const s=SCENES[Math.floor(Math.random()*SCENES.length)];
+  state.bpm=clamp(s.bpm+(Math.random()*24-12),40,180);
+  state.valence=clamp(s.valence+(Math.random()*0.6-0.3),-1,1);
+  state.arousal=clamp(s.arousal+(Math.random()*0.6-0.3),-1,1);
+  state.genres=new Set(s.genres); state.sceneLabel="おまかせ";
+  chipsEl.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed","false"));
+  render();
+});
+
+/* 詳細スライダー */
+const sliders={bpm:document.getElementById("s-bpm"),
+  valence:document.getElementById("s-valence"), arousal:document.getElementById("s-arousal")};
+function syncSliders(){
+  sliders.bpm.value=state.bpm;
+  sliders.valence.value=Math.round(state.valence*100);
+  sliders.arousal.value=Math.round(state.arousal*100);
+}
+sliders.bpm.addEventListener("input",()=>{ state.bpm=+sliders.bpm.value; render(); });
+sliders.valence.addEventListener("input",()=>{ state.valence=+sliders.valence.value/100; render(); });
+sliders.arousal.addEventListener("input",()=>{ state.arousal=+sliders.arousal.value/100; render(); });
+
+render();
+})();
+</script>
+</body>
+</html>
