@@ -1,0 +1,23 @@
+name = "situation-finder-slot"
+main = "src/index.js"
+compatibility_date = "2026-12-13"
+workers_dev = true
+
+# Finite pool of reusable public slot playlists (tools/create_slot_playlists.py).
+# The worker rewrites one slot per interactive selection; no new playlists
+# are created per request.
+[vars]
+SLOT_PLAYLIST_IDS = "9b400126-6489-4ca6-a399-bd1850d70f6a,6662b74f-3ddf-4d8c-8efe-7abdf61f959d,63aca582-df9e-4a0f-a649-6881b1540dd7,d1710d28-0f37-4cdb-a58a-f6068a148ed1,b473907b-6894-428f-a0ba-0fd335d96990,f7cf8f34-8b47-48ae-8341-77e732d72859,3e3b119e-3103-498a-a279-52395f6a7570,96e86100-39c7-4123-adaf-516d2d58c233"
+DATA_BASE_URL = "https://ts-hide.github.io/situation-finder"
+ALLOWED_ORIGIN = "https://ts-hide.github.io"
+
+# OAuth client / refresh token / slot leases.
+# Create once:  wrangler kv namespace create STATE
+# then fill in the id below.
+[[kv_namespaces]]
+binding = "STATE"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
+
+# Secrets (never commit values):
+#   wrangler secret put PASSPHRASE   # shared passphrase for /api/playlist
+#   wrangler secret put SETUP_KEY    # guards the one-time /oauth/start
