@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>雰囲気プレイリスト — situation-finder</title>
+<meta name="description" content="聴きたい雰囲気で選んだSUNO曲を、公式プレイリスト埋め込みで連続再生するページ。">
+<style>
+  :root{
+    --bg:#10131f; --surface:#1a1f33; --surface2:#232a45; --text:#eef0fa; --muted:#a7adc7;
+    --accent:#e8b34b; --accent2:#d95f4b; --border:#333b5e; --radius:14px;
+    --sp1:8px; --sp2:12px; --sp3:16px; --sp4:24px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;
+    padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);}
+  main{max-width:880px;margin:0 auto;padding:var(--sp4) var(--sp3) 64px}
+  h1{font-size:1.5rem;margin:0 0 var(--sp1)}
+  .lead{color:var(--muted);line-height:1.65;margin:0 0 var(--sp4);font-size:.95rem}
+  .lead strong{color:var(--text)}
+  h2{font-size:1.1rem;margin:var(--sp4) 0 var(--sp2)}
+  h2 .sub{font-size:.78rem;color:var(--muted);font-weight:400;margin-left:var(--sp2)}
+  .presets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp2)}
+  @media (max-width:560px){.presets{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .preset{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+    color:var(--text);text-align:left;padding:var(--sp3);min-height:96px;cursor:pointer;font:inherit}
+  .preset[aria-pressed="true"]{border-color:var(--accent);background:var(--surface2)}
+  .preset .name{font-weight:700;font-size:1rem}
+  .preset .desc{font-size:.78rem;color:var(--muted);line-height:1.45;margin-top:4px}
+  .preset .meta{font-size:.72rem;color:var(--accent);margin-top:6px}
+  .stage{margin-top:var(--sp3);background:var(--surface);border:1px solid var(--border);
+    border-radius:var(--radius);padding:var(--sp3)}
+  .stage .hint{color:var(--muted);font-size:.85rem;line-height:1.6;margin:0 0 var(--sp2)}
+  .stage iframe{width:100%;height:480px;border:0;border-radius:10px;background:#000}
+  @media (max-width:560px){.stage iframe{height:420px}}
+  .row{display:flex;gap:var(--sp2);flex-wrap:wrap;align-items:center;margin-top:var(--sp2)}
+  .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;
+    border:1px solid var(--border);background:var(--surface2);color:var(--text);
+    font:inherit;font-size:.9rem;cursor:pointer;text-decoration:none}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#1a1405;font-weight:700}
+  .btn:active{transform:translateY(1px)}
+  ol.tracks{margin:var(--sp2) 0 0;padding-left:1.6em;line-height:1.9;font-size:.9rem;color:var(--muted)}
+  ol.tracks b{color:var(--text);font-weight:600}
+  .controls{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp3)}
+  @media (max-width:560px){.controls{grid-template-columns:1fr}}
+  label.ctl{display:block;font-size:.85rem;color:var(--muted)}
+  label.ctl output{color:var(--text);font-weight:700;margin-left:6px}
+  input[type=range]{width:100%;height:44px;accent-color:var(--accent)}
+  select{min-height:44px;width:100%;border-radius:10px;border:1px solid var(--border);
+    background:var(--surface2);color:var(--text);font:inherit;padding:0 10px}
+  textarea{width:100%;min-height:110px;border-radius:10px;border:1px solid var(--border);
+    background:var(--surface);color:var(--text);font:inherit;font-size:.82rem;padding:var(--sp2);margin-top:var(--sp2)}
+  .status{color:var(--muted);font-size:.85rem;min-height:1.4em;margin-top:var(--sp2)}
+  .status.warn{color:var(--accent2)}
+  footer{margin-top:48px;color:var(--muted);font-size:.78rem;line-height:1.7}
+  a{color:var(--accent)}
+</style>
+</head>
+<body>
+<main>
+  <h1>雰囲気プレイリスト</h1>
+  <p class="lead">聴きたい雰囲気を選ぶと、程よい曲数（各12曲・約30〜40分）のプレイリストが開きます。
+  再生はSuno公式プレイヤーの埋め込みで、<strong>再生ボタンを1回押せばプレイリスト内を連続再生</strong>します。
+  自動再生はブラウザとSuno側の仕様でできないため、最初の1回だけ押してください。</p>
+
+  <h2>場面プリセット<span class="sub">タップでプレイヤーが開きます</span></h2>
+  <div class="presets" id="presets" role="group" aria-label="場面プリセット"></div>
+
+  <section class="stage" id="stage" hidden>
+    <p class="hint" id="stageHint"></p>
+    <div id="embedBox"></div>
+    <div class="row">
+      <a class="btn" id="openSuno" href="#" target="_blank" rel="noopener">Sunoで開く</a>
+      <button class="btn" id="closeStage" type="button">閉じる</button>
+    </div>
+    <ol class="tracks" id="stageTracks"></ol>
+  </section>
+
+  <h2>自分で雰囲気を作る<span class="sub">選曲して、プレイリスト作成を依頼できます</span></h2>
+  <p class="lead">明るさと熱量を寄せて「この雰囲気で選ぶ」を押すと、全曲から選曲します。
+  気に入ったら依頼文をコピーしてClaude／Museに渡すと、Sunoプレイリストを作成して
+  このページと同じ連続再生の形にできます（静的ページからはSunoへ直接書き込めないため）。</p>
+  <div class="controls">
+    <label class="ctl">明るさ<output id="vOut">0.30</output>
+      <input type="range" id="vRange" min="-1" max="1" step="0.05" value="0.3"></label>
+    <label class="ctl">熱量<output id="aOut">0.25</output>
+      <input type="range" id="aRange" min="-1" max="1" step="0.05" value="0.25"></label>
+    <label class="ctl">テンポ
+      <select id="tempoSel">
+        <option value="">指定なし</option><option value="72">ゆったり</option>
+        <option value="104" selected>ふつう</option><option value="132">速め</option>
+      </select></label>
+    <label class="ctl">曲数
+      <select id="countSel">
+        <option value="8">8曲</option><option value="12" selected>12曲</option>
+        <option value="20">20曲</option><option value="30">30曲</option>
+      </select></label>
+  </div>
+  <div class="row">
+    <button class="btn primary" id="pickBtn" type="button">この雰囲気で選ぶ</button>
+    <button class="btn" id="copyBtn" type="button" hidden>依頼文をコピー</button>
+  </div>
+  <p class="status" id="status" role="status"></p>
+  <ol class="tracks" id="customTracks"></ol>
+  <textarea id="requestText" hidden readonly aria-label="プレイリスト作成の依頼文"></textarea>
+
+  <footer>
+    選曲データは situation-finder の <code>data/</code>（tracks.json / sweep.json / mood_playlists.json）。
+    曲の再生・連続再生はSuno公式プレイヤー側の機能です。背景再生やロック画面操作は端末・ブラウザにより異なります。
+    <br><a href="./">situation-finder トップへ戻る</a>
+  </footer>
+</main>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const fmtMin = sec => sec ? Math.round(sec/60) + "分" : "";
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function cleanTitle(t){
+  let s = (t.title || "").trim().replace(/^\[[^\]]+\]\s*/, "");
+  if (s.includes(" / ")) s = s.split(" / ")[0];
+  if (/^[A-Za-z0-9]+[-_][A-Za-z0-9_-]*_/.test(s) && t.genre_label) s = String(t.genre_label).replace(/_/g," ");
+  return s || t.id;
+}
+
+/* ---------- presets (official playlist embed = continuous playback) ---------- */
+let presets = [];
+async function loadPresets(){
+  const res = await fetch("data/mood_playlists.json");
+  if (!res.ok) throw new Error("mood_playlists.json " + res.status);
+  presets = (await res.json()).presets || [];
+  const box = $("presets");
+  box.innerHTML = "";
+  presets.forEach(p => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "preset"; b.dataset.key = p.key;
+    b.setAttribute("aria-pressed", "false");
+    b.innerHTML = `<div class="name">${esc(p.name)}</div><div class="desc">${esc(p.desc)}</div>` +
+      `<div class="meta">${p.tracks.length}曲 ・ 約${fmtMin(p.total_sec)}</div>`;
+    b.addEventListener("click", () => openPreset(p, b));
+    box.appendChild(b);
+  });
+}
+function openPreset(p, btn){
+  document.querySelectorAll(".preset").forEach(el => el.setAttribute("aria-pressed", el === btn ? "true" : "false"));
+  $("stage").hidden = false;
+  $("stageHint").textContent = `「${p.name}」${p.tracks.length}曲。プレイヤーの再生ボタンを1回押すと、最後まで連続再生します。`;
+  // One iframe at a time; loading it on tap is the user gesture that
+  // lets the embed start when its own play button is pressed.
+  $("embedBox").innerHTML =
+    `<iframe src="${esc(p.embed_url)}" title="${esc(p.name)} プレイリスト" ` +
+    `allow="autoplay; encrypted-media; fullscreen" allowfullscreen loading="eager"></iframe>`;
+  $("openSuno").href = p.playlist_url;
+  $("stageTracks").innerHTML = p.tracks.map(t =>
+    `<li><b>${esc(cleanTitle(t))}</b> <span>${esc(t.genre_label || "")}</span></li>`).join("");
+  $("stage").scrollIntoView({behavior:"smooth", block:"start"});
+}
+$("closeStage").addEventListener("click", () => {
+  $("stage").hidden = true;
+  $("embedBox").innerHTML = ""; // removing the iframe stops playback
+  document.querySelectorAll(".preset").forEach(el => el.setAttribute("aria-pressed","false"));
+});
+
+/* ---------- custom selection ---------- */
+let allTracks = null;
+async function loadTracks(){
+  if (allTracks) return allTracks;
+  const [a, b] = await Promise.all([
+    fetch("data/tracks.json").then(r => { if(!r.ok) throw new Error("tracks.json "+r.status); return r.json(); }),
+    fetch("data/sweep.json").then(r => { if(!r.ok) throw new Error("sweep.json "+r.status); return r.json(); }),
+  ]);
+  allTracks = a.concat(b).filter(t => (t.tracks||[]).some(c => c.id));
+  return allTracks;
+}
+function pick(tracks, v0, a0, bpm0, n){
+  const scored = tracks.map(t => {
+    let s = 0;
+    if (t.valence == null || t.arousal == null) s -= 1.25;
+    else s -= Math.hypot(t.valence - v0, t.arousal - a0) * 1.6;
+    if (bpm0 && t.bpm) s -= Math.abs(Math.log2(t.bpm / bpm0)) * 0.55;
+    else if (bpm0) s -= 0.25;
+    s += Math.random() * 0.22; // redraw varies
+    return {t, s};
+  }).sort((x,y) => y.s - x.s);
+  const picked = [], bucket = {}, label = {};
+  for (const {t} of scored){
+    if (picked.length >= n) break;
+    if ((bucket[t.genre_bucket]||0) >= Math.ceil(n/3)) continue;
+    if ((label[t.genre_label]||0) >= 1) continue;
+    picked.push(t);
+    bucket[t.genre_bucket] = (bucket[t.genre_bucket]||0) + 1;
+    label[t.genre_label] = (label[t.genre_label]||0) + 1;
+  }
+  picked.sort((x,y) => (x.arousal ?? 0) - (y.arousal ?? 0));
+  return picked.filter((_,i) => i % 2 === 0).concat(picked.filter((_,i) => i % 2 === 1).reverse());
+}
+for (const [range, out] of [["vRange","vOut"],["aRange","aOut"]]){
+  $(range).addEventListener("input", e => $(out).textContent = Number(e.target.value).toFixed(2));
+}
+$("pickBtn").addEventListener("click", async () => {
+  const status = $("status");
+  status.className = "status"; status.textContent = "選曲中…";
+  try {
+    const tracks = await loadTracks();
+    const v = Number($("vRange").value), a = Number($("aRange").value);
+    const bpm = $("tempoSel").value ? Number($("tempoSel").value) : null;
+    const n = Number($("countSel").value);
+    const picked = pick(tracks, v, a, bpm, n);
+    $("customTracks").innerHTML = picked.map(t =>
+      `<li><b>${esc(cleanTitle(t))}</b> <span>${esc(t.genre_label || "")}</span></li>`).join("");
+    const lines = picked.map((t,i) => `${i+1}. ${cleanTitle(t)} (clip: ${t.tracks[0].id})`);
+    $("requestText").value =
+      `次の${picked.length}曲で、Sunoに公開プレイリスト「雰囲気プレイリスト｜カスタム（明るさ${v.toFixed(2)}・熱量${a.toFixed(2)}）」を作成し、` +
+      `situation-finder の player.html から連続再生できるよう data/mood_playlists.json へ追加してください。\n` + lines.join("\n");
+    $("requestText").hidden = false;
+    $("copyBtn").hidden = false;
+    status.textContent = `${picked.length}曲を選びました。もう一度押すと再抽選します。`;
+  } catch (e) {
+    status.className = "status warn";
+    status.textContent = "曲データを読み込めませんでした（" + e.message + "）。GitHub Pages 上で開いてください。";
+  }
+});
+$("copyBtn").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText($("requestText").value);
+    $("status").textContent = "依頼文をコピーしました。";
+  } catch {
+    $("requestText").select();
+    $("status").textContent = "コピーできませんでした。テキストを選択してコピーしてください。";
+  }
+});
+
+loadPresets().catch(e => {
+  $("presets").innerHTML = `<p class="status warn">プリセットを読み込めませんでした（${esc(e.message)}）。GitHub Pages 上で開いてください。</p>`;
+});
+</script>
+</body>
+</html>
