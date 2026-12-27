@@ -9,8 +9,8 @@ Deterministic: same input -> same selection (seeded jitter).
 """
 import json, math, os, random, sys
 
-BASE = os.path.expanduser("~/workspace/situation-finder-work")
-DATA = os.path.join(BASE, "repo", "data")
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA = os.path.join(BASE, "data")
 OUT = os.path.join(BASE, "mood_playlists_selection.json")
 
 PRESETS = [
@@ -90,7 +90,7 @@ def main():
         total = sum((t["clip"].get("dur") or 0) for t in arc)
         entry = {
             "key": p["key"], "name": p["name"], "desc": p["desc"],
-            "playlist_id": None, "playlist_url": None, "embed_url": None,
+            "playlist_id": None, "playlist_url": None,
             "total_sec": round(total),
             "tracks": [{
                 "id": t["id"], "clip_id": t["clip"]["id"], "title": t["title"],

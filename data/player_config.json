@@ -1,0 +1,1 @@
+{"_comment":"Set worker_url to the deployed slot worker (worker/README.md) to enable interactive playlist generation. Empty = selection + request-text fallback.","worker_url":""}

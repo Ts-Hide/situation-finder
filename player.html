@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>雰囲気プレイリスト — situation-finder</title>
-<meta name="description" content="聴きたい雰囲気で選んだSUNO曲を、公式プレイリスト埋め込みで連続再生するページ。">
+<meta name="description" content="聴きたい雰囲気で選んだSUNO曲を、Sunoプレイリストで連続再生するページ。">
 <style>
   :root{
     --bg:#10131f; --surface:#1a1f33; --surface2:#232a45; --text:#eef0fa; --muted:#a7adc7;
@@ -61,27 +61,25 @@
 <body>
 <main>
   <h1>雰囲気プレイリスト</h1>
-  <p class="lead">聴きたい雰囲気を選ぶと、程よい曲数（各12曲・約30〜40分）のプレイリストが開きます。
-  再生はSuno公式プレイヤーの埋め込みで、<strong>再生ボタンを1回押せばプレイリスト内を連続再生</strong>します。
-  自動再生はブラウザとSuno側の仕様でできないため、最初の1回だけ押してください。</p>
+  <p class="lead">聴きたい雰囲気を選ぶと、程よい曲数（各12曲・約30〜40分）のプレイリストが用意できます。
+  Sunoにはプレイリスト埋め込みがないため、再生はSunoのプレイリストページで行います。
+  <strong>開いて再生ボタンを1回押せば、最後まで連続再生</strong>します。</p>
 
-  <h2>場面プリセット<span class="sub">タップでプレイヤーが開きます</span></h2>
+  <h2>場面プリセット<span class="sub">タップで曲目と再生ボタンが出ます</span></h2>
   <div class="presets" id="presets" role="group" aria-label="場面プリセット"></div>
 
   <section class="stage" id="stage" hidden>
     <p class="hint" id="stageHint"></p>
     <div id="embedBox"></div>
     <div class="row">
-      <a class="btn" id="openSuno" href="#" target="_blank" rel="noopener">Sunoで開く</a>
+      <a class="btn primary" id="openSuno" href="#" target="_blank" rel="noopener">Sunoで連続再生する</a>
       <button class="btn" id="closeStage" type="button">閉じる</button>
     </div>
     <ol class="tracks" id="stageTracks"></ol>
   </section>
 
-  <h2>自分で雰囲気を作る<span class="sub">選曲して、プレイリスト作成を依頼できます</span></h2>
-  <p class="lead">明るさと熱量を寄せて「この雰囲気で選ぶ」を押すと、全曲から選曲します。
-  気に入ったら依頼文をコピーしてClaude／Museに渡すと、Sunoプレイリストを作成して
-  このページと同じ連続再生の形にできます（静的ページからはSunoへ直接書き込めないため）。</p>
+  <h2>自分で雰囲気を作る<span class="sub">その場でプレイリストを生成できます</span></h2>
+  <p class="lead" id="customLead">明るさと熱量を寄せて「この雰囲気で選ぶ」を押すと、全曲から選曲します。</p>
   <div class="controls">
     <label class="ctl">明るさ<output id="vOut">0.30</output>
       <input type="range" id="vRange" min="-1" max="1" step="0.05" value="0.3"></label>
@@ -97,9 +95,27 @@
         <option value="8">8曲</option><option value="12" selected>12曲</option>
         <option value="20">20曲</option><option value="30">30曲</option>
       </select></label>
+    <label class="ctl">ジャンル
+      <select id="genreSel">
+        <option value="">指定なし</option>
+        <option>ワールド</option><option>ロック</option><option>電子系</option>
+        <option>ポップス</option><option>ジャズ</option><option>クラシック</option>
+        <option>アンビエント</option><option>歌謡・演歌</option><option>フォーク</option>
+      </select></label>
+    <label class="ctl">ムード
+      <select id="moodSel">
+        <option value="">指定なし</option>
+        <option value="bright">bright</option><option value="warm">warm</option>
+        <option value="calm">calm</option><option value="festive">festive</option>
+        <option value="groovy">groovy</option><option value="nostalgic">nostalgic</option>
+        <option value="melancholic">melancholic</option><option value="nocturnal">nocturnal</option>
+        <option value="atmospheric">atmospheric</option><option value="energetic">energetic</option>
+      </select></label>
   </div>
   <div class="row">
     <button class="btn primary" id="pickBtn" type="button">この雰囲気で選ぶ</button>
+    <button class="btn" id="makeBtn" type="button" hidden>この選曲でプレイリストを作る</button>
+    <a class="btn primary" id="playCustom" href="#" target="_blank" rel="noopener" hidden>Sunoで連続再生する</a>
     <button class="btn" id="copyBtn" type="button" hidden>依頼文をコピー</button>
   </div>
   <p class="status" id="status" role="status"></p>
@@ -108,7 +124,8 @@
 
   <footer>
     選曲データは situation-finder の <code>data/</code>（tracks.json / sweep.json / mood_playlists.json）。
-    曲の再生・連続再生はSuno公式プレイヤー側の機能です。背景再生やロック画面操作は端末・ブラウザにより異なります。
+    連続再生はSunoのプレイリストページ側の機能です（プレイリスト埋め込みはSunoにありません）。
+    カスタム生成は有限個のスロット・プレイリストの中身を差し替える方式で、プレイリストは増えません。
     <br><a href="./">situation-finder トップへ戻る</a>
   </footer>
 </main>
@@ -125,7 +142,7 @@ function cleanTitle(t){
   return s || t.id;
 }
 
-/* ---------- presets (official playlist embed = continuous playback) ---------- */
+/* ---------- presets (Suno playlist page = continuous playback) ---------- */
 let presets = [];
 async function loadPresets(){
   const res = await fetch("data/mood_playlists.json");
@@ -146,12 +163,13 @@ async function loadPresets(){
 function openPreset(p, btn){
   document.querySelectorAll(".preset").forEach(el => el.setAttribute("aria-pressed", el === btn ? "true" : "false"));
   $("stage").hidden = false;
-  $("stageHint").textContent = `「${p.name}」${p.tracks.length}曲。プレイヤーの再生ボタンを1回押すと、最後まで連続再生します。`;
-  // One iframe at a time; loading it on tap is the user gesture that
-  // lets the embed start when its own play button is pressed.
-  $("embedBox").innerHTML =
-    `<iframe src="${esc(p.embed_url)}" title="${esc(p.name)} プレイリスト" ` +
-    `allow="autoplay; encrypted-media; fullscreen" allowfullscreen loading="eager"></iframe>`;
+  $("stageHint").textContent = `「${p.name}」${p.tracks.length}曲。下のボタンでSunoのプレイリストを開き、再生を1回押すと最後まで連続再生します。埋め込みは1曲目のプレビューです。`;
+  // Suno has no playlist embed (embed/playlist/<id> is 404); only the
+  // single-clip embed exists, used here as a first-track preview.
+  const first = p.tracks[0];
+  $("embedBox").innerHTML = first ?
+    `<iframe src="https://suno.com/embed/${esc(first.clip_id)}" title="1曲目プレビュー" ` +
+    `allow="autoplay; encrypted-media; fullscreen" allowfullscreen loading="eager"></iframe>` : "";
   $("openSuno").href = p.playlist_url;
   $("stageTracks").innerHTML = p.tracks.map(t =>
     `<li><b>${esc(cleanTitle(t))}</b> <span>${esc(t.genre_label || "")}</span></li>`).join("");
@@ -174,20 +192,21 @@ async function loadTracks(){
   allTracks = a.concat(b).filter(t => (t.tracks||[]).some(c => c.id));
   return allTracks;
 }
-function pick(tracks, v0, a0, bpm0, n){
-  const scored = tracks.map(t => {
+function pick(tracks, v0, a0, bpm0, n, genre, mood){
+  const scored = tracks.filter(t => !genre || t.genre_bucket === genre).map(t => {
     let s = 0;
     if (t.valence == null || t.arousal == null) s -= 1.25;
     else s -= Math.hypot(t.valence - v0, t.arousal - a0) * 1.6;
     if (bpm0 && t.bpm) s -= Math.abs(Math.log2(t.bpm / bpm0)) * 0.55;
     else if (bpm0) s -= 0.25;
+    if (mood && (t.mood_tags || []).includes(mood)) s += 0.38;
     s += Math.random() * 0.22; // redraw varies
     return {t, s};
   }).sort((x,y) => y.s - x.s);
   const picked = [], bucket = {}, label = {};
   for (const {t} of scored){
     if (picked.length >= n) break;
-    if ((bucket[t.genre_bucket]||0) >= Math.ceil(n/3)) continue;
+    if (!genre && (bucket[t.genre_bucket]||0) >= Math.ceil(n/3)) continue;
     if ((label[t.genre_label]||0) >= 1) continue;
     picked.push(t);
     bucket[t.genre_bucket] = (bucket[t.genre_bucket]||0) + 1;
@@ -199,6 +218,19 @@ function pick(tracks, v0, a0, bpm0, n){
 for (const [range, out] of [["vRange","vOut"],["aRange","aOut"]]){
   $(range).addEventListener("input", e => $(out).textContent = Number(e.target.value).toFixed(2));
 }
+let workerUrl = "";
+let lastPick = null;
+fetch("data/player_config.json").then(r => r.ok ? r.json() : {}).then(cfg => {
+  workerUrl = (cfg.worker_url || "").replace(/\/$/, "");
+  if (workerUrl) {
+    $("customLead").textContent =
+      "明るさと熱量を寄せて選曲し、「この選曲でプレイリストを作る」を押すと、その場でSunoプレイリストが生成されます（有限個のスロットの中身を差し替える方式で、プレイリストは増えません）。";
+  } else {
+    $("customLead").textContent =
+      "明るさと熱量を寄せて「この雰囲気で選ぶ」を押すと、全曲から選曲します。気に入ったら依頼文をコピーしてClaude／Museに渡してください（スロット生成サーバ未設定のため）。";
+  }
+}).catch(() => {});
+
 $("pickBtn").addEventListener("click", async () => {
   const status = $("status");
   status.className = "status"; status.textContent = "選曲中…";
@@ -207,7 +239,13 @@ $("pickBtn").addEventListener("click", async () => {
     const v = Number($("vRange").value), a = Number($("aRange").value);
     const bpm = $("tempoSel").value ? Number($("tempoSel").value) : null;
     const n = Number($("countSel").value);
-    const picked = pick(tracks, v, a, bpm, n);
+    const genre = $("genreSel").value || null;
+    const mood = $("moodSel").value || null;
+    const seed = Math.random().toString(36).slice(2, 10);
+    const picked = pick(tracks, v, a, bpm, n, genre, mood);
+    lastPick = { valence: v, arousal: a, bpm, count: n, seed, genreBucket: genre, mood };
+    $("playCustom").hidden = true;
+    $("makeBtn").hidden = !workerUrl;
     $("customTracks").innerHTML = picked.map(t =>
       `<li><b>${esc(cleanTitle(t))}</b> <span>${esc(t.genre_label || "")}</span></li>`).join("");
     const lines = picked.map((t,i) => `${i+1}. ${cleanTitle(t)} (clip: ${t.tracks[0].id})`);
@@ -220,6 +258,43 @@ $("pickBtn").addEventListener("click", async () => {
   } catch (e) {
     status.className = "status warn";
     status.textContent = "曲データを読み込めませんでした（" + e.message + "）。GitHub Pages 上で開いてください。";
+  }
+});
+$("makeBtn").addEventListener("click", async () => {
+  const status = $("status");
+  if (!workerUrl || !lastPick) return;
+  let pass = localStorage.getItem("slotPassphrase") || "";
+  if (!pass) {
+    pass = prompt("プレイリスト生成の合言葉を入力してください") || "";
+    if (!pass) return;
+    localStorage.setItem("slotPassphrase", pass);
+  }
+  status.className = "status"; status.textContent = "プレイリストを生成中…";
+  $("makeBtn").disabled = true;
+  try {
+    const res = await fetch(workerUrl + "/api/playlist", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "X-Passphrase": pass },
+      body: JSON.stringify(lastPick),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (res.status === 401) {
+      localStorage.removeItem("slotPassphrase");
+      throw new Error("合言葉が違います。もう一度押して入力し直してください");
+    }
+    if (!res.ok) throw new Error(data.error || ("HTTP " + res.status));
+    $("customTracks").innerHTML = data.tracks.map(t =>
+      `<li><b>${esc(cleanTitle(t))}</b> <span>${esc(t.genre_label || "")}</span></li>`).join("");
+    const play = $("playCustom");
+    play.href = data.playlist_url;
+    play.hidden = false;
+    status.textContent = "生成しました。緑のボタンでSunoを開き、再生を1回押すと連続再生します。" +
+      (data.reused_while_leased ? "（スロットが混み合っているため、前の選曲が差し替わっている場合があります）" : "");
+  } catch (e) {
+    status.className = "status warn";
+    status.textContent = "生成できませんでした（" + e.message + "）。";
+  } finally {
+    $("makeBtn").disabled = false;
   }
 });
 $("copyBtn").addEventListener("click", async () => {
