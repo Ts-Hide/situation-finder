@@ -1,0 +1,860 @@
+{
+ "generated": "2026-12-28",
+ "presets": [
+  {
+   "key": "night",
+   "name": "夜の作業",
+   "desc": "落ち着いて手を動かす",
+   "playlist_id": "fadf7264-8682-41cd-8cb8-f9292f31937b",
+   "playlist_url": "https://suno.com/playlist/fadf7264-8682-41cd-8cb8-f9292f31937b",
+   "embed_url": "https://suno.com/embed/playlist/fadf7264-8682-41cd-8cb8-f9292f31937b",
+   "total_sec": 1937,
+   "tracks": [
+    {
+     "id": "SW-A166",
+     "clip_id": "52ce43ea-7ce8-4f8f-a21e-2e88dcffeaff",
+     "title": "[sweep A166] チルウェーブ / dawgent",
+     "genre_label": "チルウェーブ",
+     "dur": 207.72
+    },
+    {
+     "id": "SW-A192",
+     "clip_id": "a53420c4-b828-4f02-bf98-240bb113b782",
+     "title": "[sweep A192] アンビエント・テクノ / prompt",
+     "genre_label": "アンビエント・テクノ",
+     "dur": 218.52
+    },
+    {
+     "id": "SW-A123",
+     "clip_id": "d5176329-2494-4457-adad-e42c94502a00",
+     "title": "[sweep A123] ミニマル / drawer",
+     "genre_label": "ミニマル",
+     "dur": 203.6
+    },
+    {
+     "id": "SW-A149",
+     "clip_id": "944f4ae6-355c-4710-8273-30e43833881e",
+     "title": "[sweep A149] クラシック室内楽 / chipscore",
+     "genre_label": "クラシック室内楽",
+     "dur": 252.96
+    },
+    {
+     "id": "SW-A145",
+     "clip_id": "2d265a96-8c2b-4e0b-b172-a8cadf99471a",
+     "title": "[sweep A145] クールジャズ / kotouta",
+     "genre_label": "クールジャズ",
+     "dur": 141.96
+    },
+    {
+     "id": "SW-A169",
+     "clip_id": "38252aad-5069-44e4-9582-9bf38cb89b80",
+     "title": "[sweep A169] ドリームポップ / kotouta",
+     "genre_label": "ドリームポップ",
+     "dur": 210.8
+    },
+    {
+     "id": "SW-S133",
+     "clip_id": "1eafeadb-e77c-46b4-a8fe-bd1110c7ec8d",
+     "title": "[sweep S133] エレクトロニカ / kotouta",
+     "genre_label": "エレクトロニカ",
+     "dur": 134.44
+    },
+    {
+     "id": "SW-A239",
+     "clip_id": "e12ff605-e92b-42d6-9cff-558869090375",
+     "title": "[sweep2 A239] 物語・森の王国 3/6 危機 / トリップホップ / drawer",
+     "genre_label": "トリップホップ",
+     "dur": 206.48
+    },
+    {
+     "id": "SW-A006",
+     "clip_id": "633fe0bd-f854-4c33-8f1e-52f8d97b3f76",
+     "title": "[sweep A006] ガムラン / prompt",
+     "genre_label": "ガムラン",
+     "dur": null
+    },
+    {
+     "id": "L12-022",
+     "clip_id": "0448bf69-5427-4b40-aebf-9c6930934f2a",
+     "title": "19.Midnight Alley",
+     "genre_label": null,
+     "dur": 154.5
+    },
+    {
+     "id": "L12-004",
+     "clip_id": "81dd9345-7481-4b0d-b2a5-3f6e609cef28",
+     "title": "4.Whispers of the Streets",
+     "genre_label": null,
+     "dur": 153.4
+    },
+    {
+     "id": "SW-S074",
+     "clip_id": "d3a90aab-b92b-41a3-8946-8f6e30169ce8",
+     "title": "[sweep S074] ダブ / kotouta",
+     "genre_label": "ダブ",
+     "dur": 207.6
+    }
+   ]
+  },
+  {
+   "key": "morning",
+   "name": "朝の出発",
+   "desc": "軽やかに一日を始める",
+   "playlist_id": "4f8f26eb-4771-4797-a1f6-c492a655936b",
+   "playlist_url": "https://suno.com/playlist/4f8f26eb-4771-4797-a1f6-c492a655936b",
+   "embed_url": "https://suno.com/embed/playlist/4f8f26eb-4771-4797-a1f6-c492a655936b",
+   "total_sec": 2298,
+   "tracks": [
+    {
+     "id": "SW-P001",
+     "clip_id": "21161827-cfcf-4bef-b0fd-8d1248a7dddc",
+     "title": "[sweep2 P001] 物語・港の手紙 1/6 日常 / 歌謡曲 / kotouta",
+     "genre_label": "歌謡曲",
+     "dur": 85
+    },
+    {
+     "id": "SW-P007",
+     "clip_id": "ade22c7c-0bb4-4b5b-87a1-d83288114906",
+     "title": "[sweep2 P007] 一日・街の時計 1/6 朝 / シティポップ / prompt",
+     "genre_label": "シティポップ",
+     "dur": 208.16
+    },
+    {
+     "id": "SW-S151",
+     "clip_id": "152ea8c2-b905-47d0-8b33-e3711b7d1012",
+     "title": "[sweep S151] リージョナル・メキシカン / kotouta",
+     "genre_label": "リージョナル・メキシカン",
+     "dur": 234.52
+    },
+    {
+     "id": "SW-P042",
+     "clip_id": "8f29b933-6077-4cd1-86e4-24e0b137b635",
+     "title": "[sweep2 P042] 物語・砂の王国 6/6 帰還 / ハイライフ / drawer",
+     "genre_label": "ハイライフ",
+     "dur": 283.2
+    },
+    {
+     "id": "SW-S040",
+     "clip_id": "459de9f4-9925-498f-b610-a6ece753bddd",
+     "title": "[sweep S040] モータウン / prompt",
+     "genre_label": "モータウン",
+     "dur": 226
+    },
+    {
+     "id": "SW-A076",
+     "clip_id": "acfa0a01-d10c-47b2-8b72-ca455549dde1",
+     "title": "[sweep A076] ブリットポップ / dawgent",
+     "genre_label": "ブリットポップ",
+     "dur": 215
+    },
+    {
+     "id": "SW-A048",
+     "clip_id": "641a3dd0-11a3-4087-a801-dcf5bd4a4770",
+     "title": "[sweep A048] グラム / prompt",
+     "genre_label": "グラム",
+     "dur": 216.8
+    },
+    {
+     "id": "SW-S305",
+     "clip_id": "38ae6028-dfb9-4e4e-898d-de8bf4fe0a4d",
+     "title": "[sweep S305] アフロポップ / kotouta",
+     "genre_label": "アフロポップ",
+     "dur": 82.64
+    },
+    {
+     "id": "SW-A159",
+     "clip_id": "0861b098-20fa-4bdf-9c23-f86f17c3e594",
+     "title": "[sweep A159] アニメ劇伴 / drawer",
+     "genre_label": "アニメ劇伴",
+     "dur": 126.8
+    },
+    {
+     "id": "SW-A156",
+     "clip_id": "23ffce9d-cc40-4542-a8b0-35d8c3cd9ec6",
+     "title": "[sweep A156] ミュージカル / prompt",
+     "genre_label": "ミュージカル",
+     "dur": 216.12
+    },
+    {
+     "id": "L18-002",
+     "clip_id": "e513e4ae-6cc6-412a-af58-f439db4e1f4f",
+     "title": "2.Slap Groove",
+     "genre_label": null,
+     "dur": 233.4
+    },
+    {
+     "id": "SW-S126",
+     "clip_id": "b7aba9b6-ce23-46a9-84aa-c9b71195bc95",
+     "title": "[sweep S126] 渋谷系 / narrative",
+     "genre_label": "渋谷系",
+     "dur": 170
+    }
+   ]
+  },
+  {
+   "key": "fest",
+   "name": "祭り",
+   "desc": "にぎやかに盛り上がる",
+   "playlist_id": "ee057580-948f-4275-b626-594ebb321b60",
+   "playlist_url": "https://suno.com/playlist/ee057580-948f-4275-b626-594ebb321b60",
+   "embed_url": "https://suno.com/embed/playlist/ee057580-948f-4275-b626-594ebb321b60",
+   "total_sec": 2545,
+   "tracks": [
+    {
+     "id": "SW-A242",
+     "clip_id": "d59d8f8e-e86e-4eb1-bf07-8de53f8bef12",
+     "title": "[sweep2 A242] 物語・森の王国 6/6 帰還 / ハイライフ / drawer",
+     "genre_label": "ハイライフ",
+     "dur": 254.8
+    },
+    {
+     "id": "SW-S242",
+     "clip_id": "db301a33-f77a-4843-ba3a-f829b87646d3",
+     "title": "[sweep S242] 初期ジャズ / narrative",
+     "genre_label": "初期ジャズ",
+     "dur": 205
+    },
+    {
+     "id": "SW-S211",
+     "clip_id": "ed6be6ad-bb33-4b25-9405-1457defa5ae8",
+     "title": "[sweep S211] ハウス / prompt",
+     "genre_label": "ハウス",
+     "dur": 272
+    },
+    {
+     "id": "SW-S383",
+     "clip_id": "b8dc2653-f6ee-495c-9d62-39aaa5cbd9f4",
+     "title": "[sweep S383] スウィング / drawer",
+     "genre_label": "スウィング",
+     "dur": 193.52
+    },
+    {
+     "id": "SW-S350",
+     "clip_id": "d4ebb608-055b-412f-a00f-ed271327bbf2",
+     "title": "[sweep S350] ディスコ / dawgent",
+     "genre_label": "ディスコ",
+     "dur": 218.4
+    },
+    {
+     "id": "SW-S190",
+     "clip_id": "6d182526-4736-4d84-b99c-696731eccece",
+     "title": "[sweep S190] ロカビリー / drawer",
+     "genre_label": "ロカビリー",
+     "dur": 184.4
+    },
+    {
+     "id": "SW-S028",
+     "clip_id": "75d67702-c3ed-4f9a-9a81-9706c0b355c8",
+     "title": "[sweep S028] マンボ / narrative",
+     "genre_label": "マンボ",
+     "dur": 239.6
+    },
+    {
+     "id": "SW-S145-old1",
+     "clip_id": "ae0562f8-fc8f-414d-9d94-23e94decd219",
+     "title": "[sweep S145] ハイパーポップ / chipscore (旧テイク)",
+     "genre_label": "ハイパーポップ",
+     "dur": 210.8
+    },
+    {
+     "id": "SW-P054",
+     "clip_id": "8fde32f2-8d1b-4f78-b469-9ba8621149e6",
+     "title": "[sweep2 P054] 一日・島の暮らし 6/6 夜明け / サンバ / narrative",
+     "genre_label": "サンバ",
+     "dur": 177.72
+    },
+    {
+     "id": "SW-S363",
+     "clip_id": "9921ff98-f10e-4495-904f-d5b5c98a6015",
+     "title": "[sweep S363] K-POP / chipscore",
+     "genre_label": "K-POP",
+     "dur": 187.6
+    },
+    {
+     "id": "SW-S078",
+     "clip_id": "bea9187e-138f-469d-83ae-739f0b329cca",
+     "title": "[sweep S078] アフロビート / dawgent",
+     "genre_label": "アフロビート",
+     "dur": 241.32
+    },
+    {
+     "id": "SW-P019",
+     "clip_id": "2086d609-b621-43fa-bdbc-0c518f6ba3d5",
+     "title": "[sweep2 P019] 感情・ことうたの色 1/6 喜び / モータウン / kotouta",
+     "genre_label": "モータウン",
+     "dur": 159.36
+    }
+   ]
+  },
+  {
+   "key": "sleep",
+   "name": "眠り",
+   "desc": "静かに沈んでいく",
+   "playlist_id": "fa7cd49a-6cbf-4e72-bc02-a9f7ae41b75e",
+   "playlist_url": "https://suno.com/playlist/fa7cd49a-6cbf-4e72-bc02-a9f7ae41b75e",
+   "embed_url": "https://suno.com/embed/playlist/fa7cd49a-6cbf-4e72-bc02-a9f7ae41b75e",
+   "total_sec": 2432,
+   "tracks": [
+    {
+     "id": "SW-A121",
+     "clip_id": "269ccb19-c9f6-4a8a-b183-d9bcda63fe34",
+     "title": "[sweep A121] アンビエント / kotouta",
+     "genre_label": "アンビエント",
+     "dur": 135.8
+    },
+    {
+     "id": "L11-049",
+     "clip_id": "6eda3706-cf5a-4329-b1d4-8f934312e227",
+     "title": "44.Rainfall Strings of Echo(雨音・三味線・ダブ)",
+     "genre_label": null,
+     "dur": 213.5
+    },
+    {
+     "id": "SW-A164",
+     "clip_id": "227d2130-b244-4b0a-889d-4fd2426561a5",
+     "title": "[sweep A164] ローファイ / narrative",
+     "genre_label": "ローファイ",
+     "dur": 165.68
+    },
+    {
+     "id": "B1-150",
+     "clip_id": "6db989b7-0355-4431-93a0-087c848b4f5b",
+     "title": "B1-150_M50_lowercase_ambient",
+     "genre_label": "lowercase_ambient",
+     "dur": 188.1
+    },
+    {
+     "id": "SW-A081",
+     "clip_id": "0d3260ed-14ac-487a-8df2-1bf4cbcedbcb",
+     "title": "[sweep A081] トリップホップ / drawer",
+     "genre_label": "トリップホップ",
+     "dur": 237.72
+    },
+    {
+     "id": "SW-P052",
+     "clip_id": "5ec108a2-3370-4123-8146-026a5144e73c",
+     "title": "[sweep2 P052] 一日・島の暮らし 4/6 夜 / レゲエ / narrative",
+     "genre_label": "レゲエ",
+     "dur": 197.6
+    },
+    {
+     "id": "SW-A211",
+     "clip_id": "cd735bdc-55f4-4dd1-adf6-d5422081ab11",
+     "title": "[sweep2 A211] 一日・港の時計 5/6 深夜 / エレクトロニカ / prompt",
+     "genre_label": "エレクトロニカ",
+     "dur": 225
+    },
+    {
+     "id": "B1-141",
+     "clip_id": "4d2ae783-6e98-4f66-a0b1-10058e5cb6d1",
+     "title": "B1-141_M41_handpan_ambient",
+     "genre_label": "handpan_ambient",
+     "dur": 174.9
+    },
+    {
+     "id": "SW-S073",
+     "clip_id": "d024ea82-6c7a-440f-9f0c-ee8192a7d294",
+     "title": "[sweep S073] ダブ / chipscore",
+     "genre_label": "ダブ",
+     "dur": 232.76
+    },
+    {
+     "id": "B1-072",
+     "clip_id": "1e55751e-a44f-4669-a831-b0abd9a22c33",
+     "title": "B1-072_G25-1_amapiano_2020s",
+     "genre_label": "amapiano_2020s",
+     "dur": 211.9
+    },
+    {
+     "id": "B1-069",
+     "clip_id": "74c188aa-c1e6-465c-9117-6a87212b9a38",
+     "title": "B1-069_G44-3_dub_texture",
+     "genre_label": "dub_texture",
+     "dur": 254.6
+    },
+    {
+     "id": "SW-S370-old1",
+     "clip_id": "1a4f384d-f37c-4f58-a3c0-849d578927cf",
+     "title": "[sweep S370] 雅楽 / dawgent (旧テイク)",
+     "genre_label": "雅楽",
+     "dur": 194.52
+    }
+   ]
+  },
+  {
+   "key": "focus",
+   "name": "集中",
+   "desc": "邪魔をしない推進力",
+   "playlist_id": "53f80926-8605-4be3-b672-4d3869d53ee6",
+   "playlist_url": "https://suno.com/playlist/53f80926-8605-4be3-b672-4d3869d53ee6",
+   "embed_url": "https://suno.com/embed/playlist/53f80926-8605-4be3-b672-4d3869d53ee6",
+   "total_sec": 2299,
+   "tracks": [
+    {
+     "id": "B1-122",
+     "clip_id": "54a6229b-dd40-4937-b2fa-f3af1316ed82",
+     "title": "B1-122_M22_shoegaze_wall",
+     "genre_label": "shoegaze_wall",
+     "dur": 214.8
+    },
+    {
+     "id": "SW-S003",
+     "clip_id": "8d996f3d-d1f3-45b8-aada-f7ae78b76fd2",
+     "title": "[sweep S003] ガムラン / narrative",
+     "genre_label": "ガムラン",
+     "dur": 299.2
+    },
+    {
+     "id": "SW-S283",
+     "clip_id": "48f94795-e8f4-499a-94fa-3e90a470949a",
+     "title": "[sweep S283] シャンソン / kotouta",
+     "genre_label": "シャンソン",
+     "dur": 117.08
+    },
+    {
+     "id": "SW-A248",
+     "clip_id": "0ec53214-1d44-4dbe-ab42-472cc9abcaf0",
+     "title": "[sweep2 A248] 旅・夜行バス 6/6 帰郷 / AOR / dawgent",
+     "genre_label": "AOR",
+     "dur": 204.96
+    },
+    {
+     "id": "SW-A157",
+     "clip_id": "b96898ca-2051-4a31-a897-eb5f859572f9",
+     "title": "[sweep A157] 映画劇伴 / kotouta",
+     "genre_label": "映画劇伴",
+     "dur": 119.6
+    },
+    {
+     "id": "SW-A053",
+     "clip_id": "20700610-059d-48a0-b5b8-722cc9b7570e",
+     "title": "[sweep A053] クラウトロック / chipscore",
+     "genre_label": "クラウトロック",
+     "dur": 271.8
+    },
+    {
+     "id": "SW-A056",
+     "clip_id": "4183eebc-3d5b-4b2e-90a7-eb2037e8f5d2",
+     "title": "[sweep A056] シティポップ / narrative",
+     "genre_label": "シティポップ",
+     "dur": 200
+    },
+    {
+     "id": "SW-S134",
+     "clip_id": "f595bf2d-f5ef-403c-8be6-e34cdc9db292",
+     "title": "[sweep S134] エレクトロニカ / drawer",
+     "genre_label": "エレクトロニカ",
+     "dur": 233.16
+    },
+    {
+     "id": "SW-A193",
+     "clip_id": "fd50b325-9e29-4997-b3c5-98fbae67d953",
+     "title": "[sweep A193] IDM / kotouta",
+     "genre_label": "IDM",
+     "dur": 92.32
+    },
+    {
+     "id": "SW-A245",
+     "clip_id": "feb04118-4add-427a-8b14-ac225a373bfd",
+     "title": "[sweep2 A245] 旅・夜行バス 3/6 森 / ダブ / dawgent",
+     "genre_label": "ダブ",
+     "dur": 202.92
+    },
+    {
+     "id": "SW-A246",
+     "clip_id": "39d89cc9-3fbf-498a-a9ae-05f6f52245ce",
+     "title": "[sweep2 A246] 旅・夜行バス 4/6 海 / ボサノヴァ / dawgent",
+     "genre_label": "ボサノヴァ",
+     "dur": 200
+    },
+    {
+     "id": "L13-011",
+     "clip_id": "ea49c1ca-e130-428b-9d12-dca562fbee28",
+     "title": "回帰する呪文 - लौटता मंत्र",
+     "genre_label": null,
+     "dur": 143.2
+    }
+   ]
+  },
+  {
+   "key": "drive",
+   "name": "ドライブ",
+   "desc": "景色が流れていく",
+   "playlist_id": "58562d39-5c59-46c0-97d5-b3f0b0143463",
+   "playlist_url": "https://suno.com/playlist/58562d39-5c59-46c0-97d5-b3f0b0143463",
+   "embed_url": "https://suno.com/embed/playlist/58562d39-5c59-46c0-97d5-b3f0b0143463",
+   "total_sec": 2536,
+   "tracks": [
+    {
+     "id": "SW-S171",
+     "clip_id": "e2410c62-3460-45f0-822a-e4639a745420",
+     "title": "[sweep S171] クンビア / chipscore",
+     "genre_label": "クンビア",
+     "dur": 242.24
+    },
+    {
+     "id": "SW-S149",
+     "clip_id": "0de05b00-5c65-461a-9a77-f265486afa71",
+     "title": "[sweep S149] アフロポップ / narrative",
+     "genre_label": "アフロポップ",
+     "dur": 232.8
+    },
+    {
+     "id": "SW-S041",
+     "clip_id": "44ef3a15-edf3-4d4c-9f40-6bcffef39f43",
+     "title": "[sweep S041] モータウン / narrative",
+     "genre_label": "モータウン",
+     "dur": 218.4
+    },
+    {
+     "id": "SW-S113",
+     "clip_id": "7adfe7da-5ec6-40df-9daf-fc6507afbab4",
+     "title": "[sweep S113] ブリットポップ / narrative",
+     "genre_label": "ブリットポップ",
+     "dur": 202.8
+    },
+    {
+     "id": "SW-S205",
+     "clip_id": "8661598d-3953-46ec-9d34-ae01b774b54f",
+     "title": "[sweep S205] アフロビート / prompt",
+     "genre_label": "アフロビート",
+     "dur": 264.8
+    },
+    {
+     "id": "SW-A065",
+     "clip_id": "b082ba7d-279e-43e8-9e20-0714de5bb12a",
+     "title": "[sweep A065] ヒップホップ初期 / chipscore",
+     "genre_label": "ヒップホップ初期",
+     "dur": 171.72
+    },
+    {
+     "id": "SW-S060",
+     "clip_id": "bdb76af1-3ea7-433e-bb0d-a07bdd695f5d",
+     "title": "[sweep S060] ファンク / dawgent",
+     "genre_label": "ファンク",
+     "dur": 202.4
+    },
+    {
+     "id": "SW-A009",
+     "clip_id": "99060d14-c320-4ce7-aa11-af06ef367c2e",
+     "title": "[sweep A009] スウィング / drawer",
+     "genre_label": "スウィング",
+     "dur": 276.8
+    },
+    {
+     "id": "SW-S202",
+     "clip_id": "46b29c96-c649-43b8-8d82-e7f34cc61ae6",
+     "title": "[sweep S202] ファンク / drawer",
+     "genre_label": "ファンク",
+     "dur": 213.6
+    },
+    {
+     "id": "SW-S057",
+     "clip_id": "e4f7af38-71d2-4464-aadc-eb236e5dcdd3",
+     "title": "[sweep S057] グループサウンズ / drawer",
+     "genre_label": "グループサウンズ",
+     "dur": 231.36
+    },
+    {
+     "id": "SW-A062",
+     "clip_id": "c2984e0c-b3bf-460e-8cb0-587d89164b43",
+     "title": "[sweep A062] シンセポップ / narrative",
+     "genre_label": "シンセポップ",
+     "dur": 222.4
+    },
+    {
+     "id": "SW-A142",
+     "clip_id": "3962e180-c622-43fb-bb62-6f2b9b048a9c",
+     "title": "[sweep A142] ジャズ・フュージョン / dawgent",
+     "genre_label": "ジャズ・フュージョン",
+     "dur": 259.2
+    }
+   ]
+  },
+  {
+   "key": "rain",
+   "name": "雨の日",
+   "desc": "しっとり物思い",
+   "playlist_id": "6708ba19-a4d8-446f-87dc-b14c83fd6245",
+   "playlist_url": "https://suno.com/playlist/6708ba19-a4d8-446f-87dc-b14c83fd6245",
+   "embed_url": "https://suno.com/embed/playlist/6708ba19-a4d8-446f-87dc-b14c83fd6245",
+   "total_sec": 2110,
+   "tracks": [
+    {
+     "id": "SW-S163",
+     "clip_id": "f0f842d5-1d26-48f2-bfd8-2939c9bf8995",
+     "title": "[sweep S163] ファド / chipscore",
+     "genre_label": "ファド",
+     "dur": 113.2
+    },
+    {
+     "id": "SW-S245",
+     "clip_id": "3310db7a-0a02-4239-9b92-e8617203e3d7",
+     "title": "[sweep S245] シャンソン / narrative",
+     "genre_label": "シャンソン",
+     "dur": 251.72
+    },
+    {
+     "id": "B1-044",
+     "clip_id": "79dbbb66-5984-45d3-a03d-5192ea5bbb48",
+     "title": "B1-044_G16-1_arabesque_1980s",
+     "genre_label": "arabesque_1980s",
+     "dur": 212.4
+    },
+    {
+     "id": "SW-S039",
+     "clip_id": "0787da32-4c43-4c57-aef7-bd3f582cb92a",
+     "title": "[sweep S039] 演歌 / drawer",
+     "genre_label": "演歌",
+     "dur": 233.16
+    },
+    {
+     "id": "SW-S248",
+     "clip_id": "959d6e3e-f2c6-4319-bf49-18a2caa1753d",
+     "title": "[sweep S248] ドゥーワップ / narrative",
+     "genre_label": "ドゥーワップ",
+     "dur": 175.08
+    },
+    {
+     "id": "SW-A201",
+     "clip_id": "24447cd5-188d-4470-9bcc-269dff7ce677",
+     "title": "[sweep2 A201] 物語・砂の手紙 1/6 日常 / 歌謡曲 / kotouta",
+     "genre_label": "歌謡曲",
+     "dur": 147.92
+    },
+    {
+     "id": "SW-A130",
+     "clip_id": "3300dcc4-6f17-4834-bd5b-7218473a3002",
+     "title": "[sweep A130] ブルース / dawgent",
+     "genre_label": "ブルース",
+     "dur": 236.64
+    },
+    {
+     "id": "SW-A070",
+     "clip_id": "81f72b4b-2607-4448-a7df-e91c8e973a1d",
+     "title": "[sweep A070] AOR / dawgent",
+     "genre_label": "AOR",
+     "dur": 229.2
+    },
+    {
+     "id": "SW-A241",
+     "clip_id": "24507c86-1f7b-4e0a-8b2c-30ba8ae7b021",
+     "title": "[sweep2 A241] 物語・森の王国 5/6 別れ / レンベティカ / drawer",
+     "genre_label": "レンベティカ",
+     "dur": null
+    },
+    {
+     "id": "SW-P003",
+     "clip_id": "2a835d99-5f86-4c6e-8f49-c4623b7b374f",
+     "title": "[sweep2 P003] 物語・港の手紙 3/6 危機 / トリップホップ / kotouta",
+     "genre_label": "トリップホップ",
+     "dur": 102.8
+    },
+    {
+     "id": "L05-001",
+     "clip_id": "b08de841-c567-42f3-a8b2-ec5d71e2f83b",
+     "title": "1.アルメニア民謡",
+     "genre_label": null,
+     "dur": 221.0
+    },
+    {
+     "id": "SW-S034",
+     "clip_id": "7b75cddd-a150-4ded-af47-bd30ad8869b4",
+     "title": "[sweep S034] ムード歌謡 / dawgent",
+     "genre_label": "ムード歌謡",
+     "dur": 187.32
+    }
+   ]
+  },
+  {
+   "key": "celebrate",
+   "name": "祝い",
+   "desc": "晴れやかに華やぐ",
+   "playlist_id": "bac78d52-9298-4b92-95a0-2f9d2771f38b",
+   "playlist_url": "https://suno.com/playlist/bac78d52-9298-4b92-95a0-2f9d2771f38b",
+   "embed_url": "https://suno.com/embed/playlist/bac78d52-9298-4b92-95a0-2f9d2771f38b",
+   "total_sec": 1876,
+   "tracks": [
+    {
+     "id": "SW-P014",
+     "clip_id": "b5eda96c-8c12-4189-8a75-fdca151454c3",
+     "title": "[sweep2 P014] 旅・二つの国 2/6 草原 / ハイライフ / chipscore",
+     "genre_label": "ハイライフ",
+     "dur": 66
+    },
+    {
+     "id": "SW-A093",
+     "clip_id": "bdde82e2-67b8-466b-b6e9-b2dc43973778",
+     "title": "[sweep A093] K-POP / drawer",
+     "genre_label": "K-POP",
+     "dur": 183.2
+    },
+    {
+     "id": "SW-S234",
+     "clip_id": "4d8f07cd-330b-4e3b-aecc-4852dd46cd66",
+     "title": "[sweep S234] アフロポップ / chipscore",
+     "genre_label": "アフロポップ",
+     "dur": 180.32
+    },
+    {
+     "id": "SW-A047",
+     "clip_id": "6e08ce79-8525-4aec-9ffc-714a8a4bf591",
+     "title": "[sweep A047] グラム / chipscore",
+     "genre_label": "グラム",
+     "dur": 176.52
+    },
+    {
+     "id": "SW-S056",
+     "clip_id": "a2cfc691-a3c8-4788-9b96-688fa74f0bdd",
+     "title": "[sweep S056] グループサウンズ / kotouta",
+     "genre_label": "グループサウンズ",
+     "dur": 95.84
+    },
+    {
+     "id": "SW-S174",
+     "clip_id": "83b20c48-85c7-44d3-b6c8-00c611edc6f2",
+     "title": "[sweep S174] サンバ / prompt",
+     "genre_label": "サンバ",
+     "dur": 201.6
+    },
+    {
+     "id": "SW-A098",
+     "clip_id": "1c3c851b-eeff-4365-a59b-f556dd202d4e",
+     "title": "[sweep A098] ハイパーポップ / narrative",
+     "genre_label": "ハイパーポップ",
+     "dur": 150.32
+    },
+    {
+     "id": "SW-S042",
+     "clip_id": "0a92234e-74b9-4821-b6c9-3d3ba63c15d2",
+     "title": "[sweep S042] モータウン / dawgent",
+     "genre_label": "モータウン",
+     "dur": 101.96
+    },
+    {
+     "id": "SW-A044",
+     "clip_id": "9385c898-3ba0-45be-9ba6-c8605c398351",
+     "title": "[sweep A044] ディスコ / narrative",
+     "genre_label": "ディスコ",
+     "dur": 241.32
+    },
+    {
+     "id": "SW-S007",
+     "clip_id": "334e717e-5fb1-41f0-aa6c-e21d1ea553ff",
+     "title": "[sweep S007] 初期ジャズ / kotouta",
+     "genre_label": "初期ジャズ",
+     "dur": 146.4
+    },
+    {
+     "id": "SW-S006",
+     "clip_id": "be0ca5f4-fe46-4d91-94bf-1c337cd7d277",
+     "title": "[sweep S006] ラグタイム / dawgent",
+     "genre_label": "ラグタイム",
+     "dur": 122.56
+    },
+    {
+     "id": "SW-S152",
+     "clip_id": "3847b442-93a2-4238-bd54-2a75c24f59e7",
+     "title": "[sweep S152] リージョナル・メキシカン / drawer",
+     "genre_label": "リージョナル・メキシカン",
+     "dur": 209.72
+    }
+   ]
+  },
+  {
+   "key": "any",
+   "name": "おまかせ",
+   "desc": "幅広く良いところを",
+   "playlist_id": "3526868d-ac20-449d-9868-47a716fd1fad",
+   "playlist_url": "https://suno.com/playlist/3526868d-ac20-449d-9868-47a716fd1fad",
+   "embed_url": "https://suno.com/embed/playlist/3526868d-ac20-449d-9868-47a716fd1fad",
+   "total_sec": 2240,
+   "tracks": [
+    {
+     "id": "SW-S130",
+     "clip_id": "a66bce03-2df5-454d-b8a0-d3bd286f1f4a",
+     "title": "[sweep S130] インディーロック / prompt",
+     "genre_label": "インディーロック",
+     "dur": 234.36
+    },
+    {
+     "id": "B1-091",
+     "clip_id": "824af51b-df4f-4bb9-bc91-0966e9ccb508",
+     "title": "B1-091_G23-1_taarab_ensemble",
+     "genre_label": "taarab_ensemble",
+     "dur": 198.0
+    },
+    {
+     "id": "SW-S135-old1",
+     "clip_id": "07d4897c-00d9-49c0-bf89-add427542908",
+     "title": "[sweep S135] エレクトロニカ / chipscore (旧テイク)",
+     "genre_label": "エレクトロニカ",
+     "dur": 155.6
+    },
+    {
+     "id": "SW-A137",
+     "clip_id": "8343f466-3df2-4350-8fef-e46306c9b430",
+     "title": "[sweep A137] ソウル / chipscore",
+     "genre_label": "ソウル",
+     "dur": 207.72
+    },
+    {
+     "id": "L03-018",
+     "clip_id": "95709088-15fa-40ad-96f9-08ffa8b76d78",
+     "title": "20_20.1_Titan Wall",
+     "genre_label": null,
+     "dur": 168.3
+    },
+    {
+     "id": "SW-S097",
+     "clip_id": "846468d1-2973-4e31-a09c-c5b414fd8b5a",
+     "title": "[sweep S097] ヒップホップ初期 / kotouta",
+     "genre_label": "ヒップホップ初期",
+     "dur": 128.8
+    },
+    {
+     "id": "B1-055",
+     "clip_id": "41eb2cb9-b405-4a97-ac8a-ffb5d21a73c7",
+     "title": "B1-055_G43-2_rumba_guaguanco_perc",
+     "genre_label": "rumba_guaguanco_perc",
+     "dur": 204.9
+    },
+    {
+     "id": "SW-S091",
+     "clip_id": "f1e26fda-4e1f-41b1-b877-37c20aaba9db",
+     "title": "[sweep S091] シンセポップ / chipscore",
+     "genre_label": "シンセポップ",
+     "dur": 79.88
+    },
+    {
+     "id": "SW-S086",
+     "clip_id": "7976b9e8-33b7-4a8f-a8d3-957aeb01708a",
+     "title": "[sweep S086] 歌謡曲 / chipscore",
+     "genre_label": "歌謡曲",
+     "dur": 158.92
+    },
+    {
+     "id": "SW-S261",
+     "clip_id": "c9a6251b-ff0f-46f6-a355-c0697859eb92",
+     "title": "[sweep S261] プログレ / narrative",
+     "genre_label": "プログレ",
+     "dur": 342.24
+    },
+    {
+     "id": "B3-048",
+     "clip_id": "5c391aa7-49bd-463a-a624-3abc9812a79e",
+     "title": "B3-048_mallets_five_call",
+     "genre_label": "mallets_five_call",
+     "dur": 184.0
+    },
+    {
+     "id": "SW-A213",
+     "clip_id": "214dbb86-9487-4c59-821f-b49f94686bf0",
+     "title": "[sweep2 A213] 旅・森と砂 1/6 出発 / ケルト / chipscore",
+     "genre_label": "ケルト",
+     "dur": 177.2
+    }
+   ]
+  }
+ ]
+}
